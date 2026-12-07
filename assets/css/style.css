@@ -2510,28 +2510,63 @@ textarea {
 }
 
 @media (max-width: 520px) {
+  .container {
+    width: 100%;
+    padding-inline: 16px;
+  }
+
+  .nav-bar {
+    gap: 6px;
+    padding: 10px 16px;
+  }
+
+  .brand-link {
+    gap: 6px;
+  }
+
+  .brand-link img {
+    width: 28px;
+    height: 28px;
+  }
+
   .brand-sub {
     display: none;
   }
 
   .brand-name {
-    font-size: 0.92rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .nav-actions {
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .auth-nav-slot {
+    gap: 4px;
   }
 
   .theme-toggle {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+
+  .mobile-menu-btn {
     width: 30px;
     height: 30px;
-    font-size: 0.85rem;
+    font-size: 0.95rem;
   }
 
   .nav-auth-btn {
-    padding: 5px 10px;
-    font-size: 0.76rem;
+    padding: 5px 8px;
+    font-size: 0.72rem;
   }
 
   .user-chip {
     padding: 3px 8px 3px 4px;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     gap: 5px;
   }
 
