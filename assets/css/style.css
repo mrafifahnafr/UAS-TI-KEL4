@@ -2401,7 +2401,30 @@ textarea {
   .nav-bar {
     flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: auto;
     padding: 10px 0;
+  }
+
+  .brand-link {
+    padding-bottom: 0;
+    gap: 8px;
+  }
+
+  .brand-link img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nav-actions {
+    padding-bottom: 0;
+    gap: 6px;
+  }
+
+  .nav-bar nav {
+    width: 100%;
+    order: 4;
   }
 
   .mobile-menu-btn {
@@ -2409,34 +2432,48 @@ textarea {
     align-items: center;
     justify-content: center;
     margin-bottom: 0;
+    width: 34px;
+    height: 34px;
+    font-size: 1.05rem;
   }
 
   .canva-tabs {
     display: none;
     width: 100%;
-    order: 4;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-    padding: 10px 0 6px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 10px 0 4px;
   }
 
   .canva-tabs.open {
-    display: flex;
+    display: grid;
   }
 
   .canva-tab a {
     border-radius: 12px;
+    min-width: 0;
     width: 100%;
+    padding: 10px 12px;
+    font-size: 0.9rem;
   }
 
   .live-pill {
     display: none;
   }
 
+  .hero-section {
+    padding: 24px 0 32px;
+  }
+
   .hero-top {
     grid-template-columns: 1fr;
+    gap: 14px;
     text-align: center;
+  }
+
+  .hero-logo-box img {
+    width: 84px;
+    height: 84px;
   }
 
   .staff-capsules {
@@ -2461,5 +2498,38 @@ textarea {
 
   .crew-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-sub {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 0.92rem;
+  }
+
+  .theme-toggle {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+  }
+
+  .nav-auth-btn {
+    padding: 5px 10px;
+    font-size: 0.76rem;
+  }
+
+  .user-chip {
+    padding: 3px 8px 3px 4px;
+    font-size: 0.74rem;
+    gap: 5px;
+  }
+
+  .user-avatar {
+    width: 20px;
+    height: 20px;
+    font-size: 0.66rem;
   }
 }
