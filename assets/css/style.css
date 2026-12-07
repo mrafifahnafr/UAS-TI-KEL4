@@ -1891,6 +1891,14 @@ textarea {
   box-shadow: var(--shadow-card);
 }
 
+.review-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  text-align: left;
+  margin-bottom: 14px;
+}
+
 .star-picker {
   display: inline-flex;
   gap: 8px;
@@ -2531,5 +2539,56 @@ textarea {
     width: 20px;
     height: 20px;
     font-size: 0.66rem;
+  }
+
+  .about-text,
+  .audio-player-card,
+  .booking-left-card,
+  .booking-dark-panel,
+  .summary-card,
+  .review-form-box,
+  .auth-card,
+  .detail-shell,
+  .modal-box {
+    padding: 18px 16px;
+  }
+
+  .player-controls {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .volume-wrap {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .review-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-main {
+    min-height: 200px;
+  }
+
+  .cal-day {
+    height: 34px;
+    font-size: 0.8rem;
+  }
+
+  .slot-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .payment-methods {
+    grid-template-columns: 1fr;
+  }
+
+  .review-card-inline {
+    flex-direction: column;
+  }
+
+  .history-item {
+    padding: 16px;
   }
 }
