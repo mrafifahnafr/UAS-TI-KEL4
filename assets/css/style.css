@@ -2431,29 +2431,72 @@ textarea {
   }
 }
 
+.mobile-auth-bar {
+  display: none;
+}
+
+@media (hover: none) {
+  .studio-capsule {
+    animation: capsuleFloat 4.2s ease-in-out infinite;
+  }
+
+  .studio-capsule:nth-child(2) {
+    animation-delay: 0.7s;
+  }
+
+  .studio-capsule:nth-child(3) {
+    animation-delay: 1.4s;
+  }
+
+  .studio-capsule:active,
+  .studio-card:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes capsuleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
 @media (max-width: 780px) {
   .nav-bar {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
     min-height: auto;
-    padding: 10px 0;
+    padding: 12px 0;
   }
 
   .brand-link {
     padding-bottom: 0;
-    gap: 8px;
+    gap: 10px;
   }
 
   .brand-link img {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-name {
+    font-size: 1rem;
   }
 
   .nav-actions {
     padding-bottom: 0;
-    gap: 6px;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .auth-nav-slot {
+    display: none;
+  }
+
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
   }
 
   .nav-bar nav {
@@ -2466,9 +2509,9 @@ textarea {
     align-items: center;
     justify-content: center;
     margin-bottom: 0;
-    width: 34px;
-    height: 34px;
-    font-size: 1.05rem;
+    width: 40px;
+    height: 38px;
+    font-size: 1.2rem;
   }
 
   .canva-tabs {
@@ -2476,11 +2519,30 @@ textarea {
     width: 100%;
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
-    padding: 10px 0 4px;
+    padding: 12px 0 8px;
   }
 
   .canva-tabs.open {
     display: grid;
+  }
+
+  .nav-bar nav.open .mobile-auth-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 4px 0 6px;
+  }
+
+  .mobile-auth-bar .nav-auth-btn {
+    text-align: center;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+
+  .mobile-auth-bar .user-chip {
+    justify-content: center;
+    padding: 8px 12px;
+    font-size: 0.86rem;
   }
 
   .canva-tab a {
@@ -2542,17 +2604,8 @@ textarea {
   }
 
   .nav-bar {
-    gap: 6px;
-    padding: 10px 16px;
-  }
-
-  .brand-link {
-    gap: 6px;
-  }
-
-  .brand-link img {
-    width: 28px;
-    height: 28px;
+    gap: 8px;
+    padding: 12px 16px;
   }
 
   .brand-sub {
@@ -2560,46 +2613,8 @@ textarea {
   }
 
   .brand-name {
-    font-size: 0.82rem;
+    font-size: 0.98rem;
     white-space: nowrap;
-  }
-
-  .nav-actions {
-    gap: 4px;
-    margin-left: auto;
-  }
-
-  .auth-nav-slot {
-    gap: 4px;
-  }
-
-  .theme-toggle {
-    width: 28px;
-    height: 28px;
-    font-size: 0.8rem;
-  }
-
-  .mobile-menu-btn {
-    width: 30px;
-    height: 30px;
-    font-size: 0.95rem;
-  }
-
-  .nav-auth-btn {
-    padding: 5px 8px;
-    font-size: 0.72rem;
-  }
-
-  .user-chip {
-    padding: 3px 8px 3px 4px;
-    font-size: 0.72rem;
-    gap: 5px;
-  }
-
-  .user-avatar {
-    width: 20px;
-    height: 20px;
-    font-size: 0.66rem;
   }
 
   .about-text,

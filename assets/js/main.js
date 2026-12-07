@@ -238,9 +238,11 @@ function initThemeToggle() {
 function initMobileNav() {
   const toggleBtn = document.getElementById("mobileMenuBtn");
   const tabs = document.getElementById("mainNavTabs");
+  const navWrap = tabs ? tabs.closest("nav") : null;
   if (!toggleBtn || !tabs) return;
   toggleBtn.addEventListener("click", () => {
     tabs.classList.toggle("open");
+    if (navWrap) navWrap.classList.toggle("open");
     toggleBtn.setAttribute("aria-expanded", tabs.classList.contains("open"));
   });
 }
@@ -248,29 +250,52 @@ function initMobileNav() {
 /* ---------------- AUTH STATE IN NAVBAR & HERO ---------------- */
 function renderAuthNav() {
   const slot = document.getElementById("authNavSlot");
+  const tabs = document.getElementById("mainNavTabs");
+  const navWrap = tabs ? tabs.closest("nav") : null;
   const user = getCurrentUser();
-  if (slot) {
+
+  const buildAuthHtml = (prefix) => {
     if (user) {
       const initial = (user.fullName || user.username || "M").charAt(0).toUpperCase();
-      slot.innerHTML = `
+      return `
         <span class="user-chip" title="Masuk sebagai ${user.email}">
           <span class="user-avatar">${initial}</span>
           <span>${user.username || user.fullName.split(" ")[0]}</span>
         </span>
-        <button type="button" class="nav-auth-btn" id="navLogoutBtn">Keluar</button>
-      `;
-      const logoutBtn = document.getElementById("navLogoutBtn");
-      logoutBtn.addEventListener("click", () => {
-        setCurrentUser(null);
-        showToast("Berhasil keluar dari akun Musio Studio.", "info");
-        setTimeout(() => window.location.reload(), 500);
-      });
-    } else {
-      slot.innerHTML = `
-        <a href="login.html" class="nav-auth-btn">Masuk</a>
-        <a href="register.html" class="nav-auth-btn primary">Daftar</a>
+        <button type="button" class="nav-auth-btn" id="${prefix}LogoutBtn">Keluar</button>
       `;
     }
+    return `
+      <a href="login.html" class="nav-auth-btn">Masuk</a>
+      <a href="register.html" class="nav-auth-btn primary">Daftar</a>
+    `;
+  };
+
+  const bindLogout = (id) => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      setCurrentUser(null);
+      showToast("Berhasil keluar dari akun Musio Studio.", "info");
+      setTimeout(() => window.location.reload(), 500);
+    });
+  };
+
+  if (slot) {
+    slot.innerHTML = buildAuthHtml("nav");
+    bindLogout("navLogoutBtn");
+  }
+
+  // Baris Masuk/Daftar khusus menu mobile (tampil besar & lega saat ikon ☰ dibuka)
+  if (navWrap) {
+    let mobileAuth = navWrap.querySelector(".mobile-auth-bar");
+    if (!mobileAuth) {
+      mobileAuth = document.createElement("div");
+      mobileAuth.className = "mobile-auth-bar";
+      navWrap.appendChild(mobileAuth);
+    }
+    mobileAuth.innerHTML = buildAuthHtml("mobileNav");
+    bindLogout("mobileNavLogoutBtn");
   }
 
   // Update Hero Eighth-Note buttons if logged in
