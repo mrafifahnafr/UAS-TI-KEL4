@@ -142,8 +142,8 @@ function initSoundEffects() {
     themeBtn.insertAdjacentElement("beforebegin", sfxBtn);
   }
 
-  // Global delegated sound listener on pointerdown for instant tactile feedback
-  document.addEventListener("pointerdown", (e) => {
+  // Global delegated sound listener on click (hanya bunyi saat benar-benar diklik/tap, bukan saat scroll di HP)
+  document.addEventListener("click", (e) => {
     const target = e.target.closest(
       "button, a.btn, a.nav-auth-btn, .canva-tab a, .note-head-btn, .studio-capsule"
     );
@@ -173,10 +173,8 @@ function initSoundEffects() {
     } else {
       MusioSFX.play("default");
     }
-  });
 
-  // Beri jeda singkat (180ms) pada link pindah halaman agar denting nada kalimba terdengar utuh
-  document.addEventListener("click", (e) => {
+    // Beri jeda singkat (180ms) pada link pindah halaman agar denting nada kalimba terdengar utuh
     const link = e.target.closest("a.btn, a.nav-auth-btn, .canva-tab a, .note-head-btn, .studio-capsule");
     if (!link || !MusioSFX.isEnabled()) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
