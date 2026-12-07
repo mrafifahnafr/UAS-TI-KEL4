@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimoni &amp; Review — Musio Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/logo.svg" alt="Logo Musio Studio">
+        <span class="brand-text">
+          <span class="brand-name">Musio Studio</span>
+          <span class="brand-sub">Book Your Studio</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="canva-tabs" id="mainNavTabs">
+          <li class="canva-tab"><a href="index.html">beranda</a></li>
+          <li class="canva-tab"><a href="sewa.html">sewa</a></li>
+          <li class="canva-tab"><a href="testimoni.html" class="active">testimoni</a></li>
+          <li class="canva-tab"><a href="riwayat.html">riwayat</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="live-pill">
+          <span class="live-dot" id="liveStatusDot"></span>
+          <span id="liveClockText">Buka • 10:00</span>
+        </span>
+        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Ubah tema tampilan">☾</button>
+        <div class="auth-nav-slot" id="authNavSlot"></div>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div class="header-stripe"></div>
+  </header>
+
+  <main class="container">
+    <!-- FORMULIR TESTIMONI & RATING BINTANG INTERAKTIF -->
+    <section class="review-hero">
+      <h1 class="display-title">YOUR REVIEW</h1>
+      <p style="color:var(--text-muted); max-width:600px; margin:0 auto 24px;">
+        Bagikan pengalaman latihan atau rekamanmu di Musio Studio. Ulasanmu akan langsung tampil di sini dan di halaman detail studio terkait.
+      </p>
+
+      <form id="reviewForm" class="review-form-box" novalidate>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; text-align:left; margin-bottom:14px;">
+          <div>
+            <label for="reviewAuthor" style="display:block; font-size:0.88rem; font-weight:600; margin-bottom:6px;">Nama Anda</label>
+            <input type="text" id="reviewAuthor" class="canva-input" placeholder="Nama lengkap / nama band..." required>
+          </div>
+          <div>
+            <label for="reviewStudio" style="display:block; font-size:0.88rem; font-weight:600; margin-bottom:6px;">Studio yang Diulas</label>
+            <select id="reviewStudio" class="canva-select" style="padding:13px 18px;"></select>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-bottom:10px;">
+          <div style="font-size:0.88rem; color:var(--gold-soft); font-weight:600;">Berikan Rating Bintang</div>
+          <div class="star-picker" role="radiogroup" aria-label="Rating bintang">
+            <button type="button" class="star-btn active" data-value="1" aria-label="1 bintang">★</button>
+            <button type="button" class="star-btn active" data-value="2" aria-label="2 bintang">★</button>
+            <button type="button" class="star-btn active" data-value="3" aria-label="3 bintang">★</button>
+            <button type="button" class="star-btn active" data-value="4" aria-label="4 bintang">★</button>
+            <button type="button" class="star-btn active" data-value="5" aria-label="5 bintang">★</button>
+          </div>
+          <div id="ratingLabelText" style="font-size:0.84rem; color:#fde3a7; margin-bottom:12px;">5/5 — Luar biasa!</div>
+        </div>
+
+        <div class="form-group" style="text-align:left;">
+          <label for="reviewComment" class="sr-only" style="display:none;">Tulis ulasan</label>
+          <textarea id="reviewComment" class="canva-textarea" placeholder="Write your review about our studio........" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-cta" style="min-width:200px; padding:13px 36px; font-size:1rem; letter-spacing:1px;">
+          SUBMIT
+        </button>
+      </form>
+    </section>
+
+    <!-- RATING DISTRIBUTION CHART (ANALYTICS) -->
+    <section class="rating-analytics" aria-label="Statistik Rating Musio Studio">
+      <div class="rating-big">
+        <div class="score" id="avgRatingScore">4.8</div>
+        <div class="review-stars" style="margin:4px 0;">★★★★★</div>
+        <div id="avgRatingCount" style="font-size:0.84rem; color:var(--text-muted);">Berdasarkan 4 ulasan penyewa</div>
+      </div>
+      <div id="ratingBarsMount"></div>
+    </section>
+
+    <!-- FILTER & LIST REVIEWS -->
+    <section style="margin-bottom:56px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px;">
+        <h2 class="display-title" style="font-size:2rem;">ULASAN PENYEWA</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="filter-chip review-filter-chip active" data-studio="all">Semua Studio</button>
+          <button type="button" class="filter-chip review-filter-chip" data-studio="pop">POP Studio</button>
+          <button type="button" class="filter-chip review-filter-chip" data-studio="rnb">RnB Studio</button>
+          <button type="button" class="filter-chip review-filter-chip" data-studio="rockhard">RockHard Studio</button>
+        </div>
+      </div>
+
+      <div id="reviewsListMount"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span>&copy; 2026 Musio Studio — Kelompok 4 UAS TI &amp; Pemrograman.</span>
+      <a href="sewa.html">Lihat Katalog Studio →</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/testimoni.js"></script>
+</body>
+</html>

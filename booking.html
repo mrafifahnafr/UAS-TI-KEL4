@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking &amp; Pembayaran — Musio Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/logo.svg" alt="Logo Musio Studio">
+        <span class="brand-text">
+          <span class="brand-name">Musio Studio</span>
+          <span class="brand-sub">Book Your Studio</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="canva-tabs" id="mainNavTabs">
+          <li class="canva-tab"><a href="index.html">beranda</a></li>
+          <li class="canva-tab"><a href="sewa.html" class="active">sewa</a></li>
+          <li class="canva-tab"><a href="testimoni.html">testimoni</a></li>
+          <li class="canva-tab"><a href="riwayat.html">riwayat</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="live-pill">
+          <span class="live-dot" id="liveStatusDot"></span>
+          <span id="liveClockText">Buka • 10:00</span>
+        </span>
+        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Ubah tema tampilan">☾</button>
+        <div class="auth-nav-slot" id="authNavSlot"></div>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div class="header-stripe"></div>
+  </header>
+
+  <main class="container" id="bookingPageRoot">
+    <div class="booking-layout">
+      <!-- LEFT COLUMN: STUDIO, SERVICE, CALENDAR, SLOTS & CUSTOMER CONFIRMATION -->
+      <section class="booking-left-card">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <h1 id="bookingStudioHeading" style="font-size:2.1rem; color:var(--title-silver);">POP Studio</h1>
+          <div style="min-width:200px;">
+            <select id="bookingStudioSelect" class="canva-select" style="padding:9px 16px; font-size:0.9rem;" aria-label="Ganti pilihan studio"></select>
+          </div>
+        </div>
+
+        <!-- 3 SERVICE TYPE TABS -->
+        <div class="service-tabs" role="tablist" aria-label="Pilih jenis layanan sewa">
+          <button type="button" class="service-tab-btn" data-service="per_sif">
+            <strong>Sewa per Sif</strong>
+            <small>Paket 3 Jam</small>
+          </button>
+          <button type="button" class="service-tab-btn active" data-service="per_jam">
+            <strong>Sewa per Jam</strong>
+            <small>Bebas Pilih Jam</small>
+          </button>
+          <button type="button" class="service-tab-btn" data-service="recording">
+            <strong>Recording Sif</strong>
+            <small>Paket 6 Jam + Crew</small>
+          </button>
+        </div>
+
+        <!-- PANEL KALENDER INTERAKTIF & PEMILIHAN SLOT WAKTU/SIF -->
+        <div class="booking-dark-panel">
+          <div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div id="unitPriceHeadline" style="font-size:1.55rem; font-weight:800; color:#ffffff;">Rp 95.000 <span style="font-size:0.9rem; font-weight:500; color:#94a3b8;">/jam</span></div>
+            <span style="font-size:0.82rem; color:#f6d386;">Tanggal dipilih: <strong id="selectedDateDisplay">-</strong></span>
+          </div>
+
+          <!-- Interactive Monthly Calendar -->
+          <div class="calendar-widget">
+            <div class="calendar-header">
+              <button type="button" class="calendar-nav-btn" id="calPrevMonth" aria-label="Bulan sebelumnya">‹</button>
+              <div class="calendar-month-label" id="calMonthLabel">Desember 2026</div>
+              <button type="button" class="calendar-nav-btn" id="calNextMonth" aria-label="Bulan berikutnya">›</button>
+            </div>
+            <div class="calendar-weekdays">
+              <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+            </div>
+            <div class="calendar-days" id="calDaysGrid"></div>
+          </div>
+
+          <!-- Dynamic Time / Shift Selection Mount -->
+          <div id="timeSelectionMount"></div>
+          <div id="addonsMount"></div>
+        </div>
+
+        <!-- FORM KONFIRMASI DATA PENYEWA (NAMA, WHATSAPP, EMAIL) -->
+        <form id="bookingConfirmForm" novalidate style="margin-top:24px;">
+          <h2 style="font-size:1.2rem; color:#fde3a7; margin-bottom:14px;">Konfirmasi Data Penyewa</h2>
+
+          <div class="form-group">
+            <label for="custName">Nama Lengkap Penyewa / Band</label>
+            <input type="text" id="custName" class="canva-input" placeholder="Masukkan nama penyewa..." required>
+            <div class="field-error" id="custNameError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="custWhatsapp">Nomor WhatsApp</label>
+            <input type="tel" id="custWhatsapp" class="canva-input" placeholder="Contoh: 081234567890" required>
+            <div class="field-error" id="custWhatsappError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="custEmail">Email</label>
+            <input type="email" id="custEmail" class="canva-input" placeholder="nama@email.com" required>
+            <div class="field-error" id="custEmailError"></div>
+          </div>
+
+          <button type="submit" class="btn btn-cta" style="width:100%; padding:15px; font-size:1.05rem; margin-top:6px;">
+            BAYAR &amp; TERBITKAN ORDER RECEIPT
+          </button>
+        </form>
+      </section>
+
+      <!-- KOLOM KANAN: RINGKASAN PEMBAYARAN, PROMO & KALKULATOR TOTAL -->
+      <aside class="booking-right">
+        <h2 class="display-title">PEMBAYARAN</h2>
+
+        <div class="booking-preview-img">
+          <img src="assets/images/studio-pop.jpg" alt="Preview Studio" id="bookingPreviewImg">
+        </div>
+
+        <div class="summary-card">
+          <h3 style="font-size:1rem; color:var(--gold-soft); margin-bottom:10px;">Ringkasan Pemesanan</h3>
+          <div class="summary-row"><span>Studio</span><strong id="sumStudio">POP Studio</strong></div>
+          <div class="summary-row"><span>Layanan</span><strong id="sumService">Sewa per Jam</strong></div>
+          <div class="summary-row"><span>Hari / Tanggal</span><strong id="sumDate">-</strong></div>
+          <div class="summary-row"><span>Waktu</span><strong id="sumTime" style="text-align:right;">Belum dipilih</strong></div>
+          <div class="summary-row"><span>Harga Satuan</span><strong id="sumUnitPrice">Rp 95.000</strong></div>
+          <div class="summary-row"><span>Durasi / Sif</span><strong id="sumDuration">0 jam</strong></div>
+          <div class="summary-row" id="sumAddonRow" style="display:none;"><span>Tambahan Recording</span><strong id="sumAddonPrice">Rp 0</strong></div>
+          <div class="summary-row" id="sumDiscountRow" style="display:none; color:#86efac;"><span>Diskon Promo</span><strong id="sumDiscountVal" style="color:#86efac;">- Rp 0</strong></div>
+
+          <!-- Promo Code -->
+          <div style="margin-top:12px;">
+            <label for="promoCodeInput" style="font-size:0.8rem; color:rgba(255,255,255,0.72);">Kode Promo (coba: MUSIO10 / MAHASISWA)</label>
+            <div class="promo-row">
+              <input type="text" id="promoCodeInput" placeholder="Masukkan kode promo">
+              <button type="button" class="btn btn-outline btn-sm" id="applyPromoBtn">Pakai</button>
+            </div>
+            <div id="promoStatusHint" style="font-size:0.78rem;"></div>
+          </div>
+
+          <!-- Metode Pembayaran -->
+          <div style="margin-top:12px;">
+            <div style="font-size:0.8rem; color:rgba(255,255,255,0.72);">Metode Pembayaran</div>
+            <div class="payment-methods">
+              <button type="button" class="pay-method-btn active" data-method="QRIS">QRIS</button>
+              <button type="button" class="pay-method-btn" data-method="Transfer Bank">Transfer Bank</button>
+              <button type="button" class="pay-method-btn" data-method="E-Wallet">E-Wallet</button>
+            </div>
+          </div>
+
+          <div class="summary-total">
+            <span>Total</span>
+            <span class="amount" id="sumTotal">Rp 0</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ORDER RECEIPT MODAL -->
+  <div class="modal-backdrop" id="receiptModal" role="dialog" aria-modal="true" aria-label="Order Receipt Musio Studio">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeReceiptModal" aria-label="Tutup struk">✕</button>
+      <div id="receiptModalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span>&copy; 2026 Musio Studio — Kelompok 4 UAS TI &amp; Pemrograman.</span>
+      <a href="riwayat.html">Lihat Riwayat Booking →</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/booking.js"></script>
+</body>
+</html>

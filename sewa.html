@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Studio — Sewa Musio Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/logo.svg" alt="Logo Musio Studio">
+        <span class="brand-text">
+          <span class="brand-name">Musio Studio</span>
+          <span class="brand-sub">Book Your Studio</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="canva-tabs" id="mainNavTabs">
+          <li class="canva-tab"><a href="index.html">beranda</a></li>
+          <li class="canva-tab"><a href="sewa.html" class="active">sewa</a></li>
+          <li class="canva-tab"><a href="testimoni.html">testimoni</a></li>
+          <li class="canva-tab"><a href="riwayat.html">riwayat</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="live-pill">
+          <span class="live-dot" id="liveStatusDot"></span>
+          <span id="liveClockText">Buka • 10:00</span>
+        </span>
+        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Ubah tema tampilan">☾</button>
+        <div class="auth-nav-slot" id="authNavSlot"></div>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div class="header-stripe"></div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1 class="display-title">OUR STUDIO</h1>
+      <p style="color:var(--text-muted); max-width:680px; margin-top:6px;">
+        Pilih studio sesuai karakter musikmu. Semua studio mendukung <strong>Sewa per Sif (3 Jam)</strong>, <strong>Sewa per Jam (Bebas Pilih)</strong>, dan <strong>Recording per Sif (6 Jam)</strong>.
+      </p>
+    </section>
+
+    <!-- FILTER, SEARCH & SORT TOOLBAR -->
+    <section class="filter-toolbar" aria-label="Filter dan Pencarian Studio">
+      <div class="search-box">
+        <input type="search" id="studioSearchInput" placeholder="Cari studio atau fasilitas (misal: drum, piano, vocal booth)...">
+      </div>
+      <div class="filter-controls">
+        <button type="button" class="filter-chip active" data-category="all">Semua</button>
+        <button type="button" class="filter-chip" data-category="pop">POP</button>
+        <button type="button" class="filter-chip" data-category="rnb">RnB &amp; Jazz</button>
+        <button type="button" class="filter-chip" data-category="rock">Rock &amp; Band</button>
+        <select id="studioSortSelect" class="sort-select" aria-label="Urutkan studio">
+          <option value="featured">Urutkan: Rekomendasi</option>
+          <option value="price-asc">Harga Terendah</option>
+          <option value="price-desc">Harga Tertinggi</option>
+          <option value="rating-desc">Rating Tertinggi</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- DAFTAR KARTU STUDIO (POP, RNB, ROCKHARD) -->
+    <section class="studio-grid" id="studioCatalogGrid"></section>
+
+    <!-- SERVICE PACKAGES GUIDE -->
+    <section class="section-pad">
+      <h2 class="display-title" style="font-size:clamp(2rem,4vw,3rem); margin-bottom:18px;">PILIHAN LAYANAN SEWA</h2>
+      <div class="service-strip">
+        <div class="service-pill-card">
+          <span class="service-badge">Sif 3 Jam</span>
+          <h3>Sewa per Sif (3 Jam)</h3>
+          <p>Tersedia 4 pilihan sif harian (10:00–13:00, 13:00–16:00, 16:00–19:00, 19:00–22:00). Lebih hemat hingga 12% dibanding tarif per jam.</p>
+          <div class="service-price-row">
+            <span class="service-price">Rp 250k – 310k</span>
+            <a href="booking.html?service=per_sif" class="btn btn-cta btn-sm">Pesan Sif</a>
+          </div>
+        </div>
+        <div class="service-pill-card">
+          <span class="service-badge">Bebas Pilih Jam</span>
+          <h3>Sewa per Jam</h3>
+          <p>Pilih tanggal di kalender lalu tentukan rentang jam mulai sampai jam selesai sesuai kebutuhan latihanmu.</p>
+          <div class="service-price-row">
+            <span class="service-price">Rp 95k – 115k/jam</span>
+            <a href="booking.html?service=per_jam" class="btn btn-cta btn-sm">Pilih Jam</a>
+          </div>
+        </div>
+        <div class="service-pill-card">
+          <span class="service-badge">Sif 6 Jam + Engineer</span>
+          <h3>Recording per Sif (6 Jam)</h3>
+          <p>Termasuk operator Sound Engineer, multitrack recording, dan opsi add-on Mixing/Mastering serta dokumentasi video 4K.</p>
+          <div class="service-price-row">
+            <span class="service-price">Rp 950k – 1.150k</span>
+            <a href="booking.html?service=recording" class="btn btn-cta btn-sm">Booking Rec</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span>&copy; 2026 Musio Studio — Kelompok 4 UAS TI &amp; Pemrograman.</span>
+      <a href="index.html">← Kembali ke Beranda</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Studio — Musio Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-link">
+        <img src="assets/images/logo.svg" alt="Logo Musio Studio">
+        <span class="brand-text">
+          <span class="brand-name">Musio Studio</span>
+          <span class="brand-sub">Book Your Studio</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi Utama">
+        <ul class="canva-tabs" id="mainNavTabs">
+          <li class="canva-tab"><a href="index.html">beranda</a></li>
+          <li class="canva-tab"><a href="sewa.html" class="active">sewa</a></li>
+          <li class="canva-tab"><a href="testimoni.html">testimoni</a></li>
+          <li class="canva-tab"><a href="riwayat.html">riwayat</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="live-pill">
+          <span class="live-dot" id="liveStatusDot"></span>
+          <span id="liveClockText">Buka • 10:00</span>
+        </span>
+        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Ubah tema tampilan">☾</button>
+        <div class="auth-nav-slot" id="authNavSlot"></div>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div class="header-stripe"></div>
+  </header>
+
+  <main class="container" id="studioDetailRoot">
+    <div style="margin-top:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <a href="sewa.html" class="btn btn-outline btn-sm">← Kembali ke Daftar Studio</a>
+      <div style="display:flex; gap:8px;">
+        <a href="studio-detail.html?studio=pop" class="filter-chip">POP Studio</a>
+        <a href="studio-detail.html?studio=rnb" class="filter-chip">RnB Studio</a>
+        <a href="studio-detail.html?studio=rockhard" class="filter-chip">RockHard Studio</a>
+      </div>
+    </div>
+
+    <!-- KONTEN DETAIL STUDIO: GALERI, TARIF, FASILITAS & ULASAN -->
+    <section class="detail-shell">
+      <!-- Collage Photo Gallery (Click to open Lightbox) -->
+      <div class="detail-gallery" id="detailGallery"></div>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin:-14px 0 20px;">Klik foto mana saja untuk memperbesar (Lightbox Gallery).</p>
+
+      <!-- Studio Title, Size & Rating -->
+      <div class="detail-meta-row">
+        <div>
+          <h1 id="detailStudioName">POP Studio</h1>
+          <div class="detail-submeta">
+            <span id="detailStudioSize">4x6m • Maks. 6 Orang</span>
+            <span class="rating-badge" id="detailStudioRating"><span class="star">★</span> 4.8/5</span>
+          </div>
+        </div>
+      </div>
+
+      <p id="detailStudioDesc" style="color:rgba(255,255,255,0.9); margin-bottom:22px; max-width:860px;"></p>
+
+      <!-- Informasi Jam Operasional Harian -->
+      <h2 style="font-size:1.15rem; color:var(--title-silver);">Jam Operasional</h2>
+      <div class="hours-box">
+        <span>Senin - Minggu</span>
+        <span>10.00 - 23.00 WIB</span>
+      </div>
+
+      <!-- 3 Service Pricing Cards -->
+      <h2 style="font-size:1.15rem; color:var(--title-silver); margin-bottom:12px;">Pilihan Tarif Layanan</h2>
+      <div class="service-strip" id="detailPrices" style="margin-bottom:26px;"></div>
+
+      <!-- Daftar Fasilitas Ruangan Studio -->
+      <h2 style="font-size:1.15rem; color:var(--title-silver);">Fasilitas</h2>
+      <div class="facility-chips" id="detailFacilities"></div>
+
+      <!-- Acoustic Preview Player -->
+      <div class="audio-player-card" style="max-width:100%; margin:0 0 28px;">
+        <div class="audio-player-top" style="margin-bottom:10px;">
+          <strong id="audioNowPlaying">Preview Karakter Akustik Studio</strong>
+          <span style="font-size:0.8rem; color:var(--gold-soft);">Web Audio Preview</span>
+        </div>
+        <div class="player-controls">
+          <button type="button" class="play-btn" id="audioPlayBtn" data-default-track="pop" aria-label="Putar preview audio">▶</button>
+          <div class="visualizer-bars" id="audioEqBars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="volume-wrap">
+            <span>🔊</span>
+            <input type="range" id="audioVolume" min="0" max="1" step="0.05" value="0.6" aria-label="Volume audio">
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar Ulasan Penyewa Studio -->
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 style="font-size:1.15rem; color:var(--title-silver);">Ulasan Penyewa</h2>
+        <a href="testimoni.html" style="font-size:0.86rem; color:#fde3a7; text-decoration:underline;">Tulis ulasan Anda →</a>
+      </div>
+      <div id="detailReviewsList"></div>
+
+      <!-- Tombol Aksi Utama untuk Melanjutkan ke Form Booking -->
+      <div class="book-now-bar">
+        <a href="booking.html?studio=pop" id="detailBookNowBtn" class="btn btn-book">BOOK NOW</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Pratinjau foto studio">
+    <button type="button" class="modal-close" id="closeLightbox" aria-label="Tutup lightbox">✕</button>
+    <img src="" alt="Foto studio diperbesar" class="lightbox-img" id="lightboxImg">
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span>&copy; 2026 Musio Studio — Kelompok 4 UAS TI &amp; Pemrograman.</span>
+      <a href="sewa.html">← Semua Studio</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/catalog.js"></script>
+</body>
+</html>
