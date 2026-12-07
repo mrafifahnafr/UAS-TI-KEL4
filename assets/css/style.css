@@ -546,6 +546,7 @@ textarea {
 }
 
 .studio-capsule {
+  --capsule-y: 0px;
   position: relative;
   border-radius: 999px;
   overflow: hidden;
@@ -554,16 +555,23 @@ textarea {
   aspect-ratio: 16 / 10;
   background: var(--purple-dark);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: capsuleFloat 4.2s ease-in-out infinite;
 }
 
-.studio-capsule:nth-child(1) { transform: translateY(-28px); }
-.studio-capsule:nth-child(2) { transform: translateY(44px); }
-.studio-capsule:nth-child(3) { transform: translateY(-22px); }
+.studio-capsule:nth-child(1) { --capsule-y: -28px; animation-delay: 0s; }
+.studio-capsule:nth-child(2) { --capsule-y: 44px; animation-delay: 0.7s; }
+.studio-capsule:nth-child(3) { --capsule-y: -22px; animation-delay: 1.4s; }
 
 .studio-capsule:hover {
-  transform: translateY(-8px) scale(1.04);
+  animation-play-state: paused;
+  transform: translateY(calc(var(--capsule-y) - 10px)) scale(1.04);
   box-shadow: 0 20px 38px rgba(0, 0, 0, 0.55);
   z-index: 4;
+}
+
+@keyframes capsuleFloat {
+  0%, 100% { transform: translateY(var(--capsule-y)); }
+  50% { transform: translateY(calc(var(--capsule-y) - 9px)); }
 }
 
 .studio-capsule img {
@@ -594,6 +602,16 @@ textarea {
   width: 170px;
   height: 200px;
   margin-inline: auto;
+  animation: noteIdleSway 3.6s ease-in-out infinite;
+}
+
+.note-auth-widget:hover {
+  animation-play-state: paused;
+}
+
+@keyframes noteIdleSway {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2.5deg); }
 }
 
 .note-stem-svg {
@@ -2415,7 +2433,7 @@ textarea {
   .studio-capsule:nth-child(1),
   .studio-capsule:nth-child(2),
   .studio-capsule:nth-child(3) {
-    transform: none;
+    --capsule-y: 0px;
   }
 
   .team-frame {
@@ -2436,27 +2454,10 @@ textarea {
 }
 
 @media (hover: none) {
-  .studio-capsule {
-    animation: capsuleFloat 4.2s ease-in-out infinite;
-  }
-
-  .studio-capsule:nth-child(2) {
-    animation-delay: 0.7s;
-  }
-
-  .studio-capsule:nth-child(3) {
-    animation-delay: 1.4s;
-  }
-
   .studio-capsule:active,
   .studio-card:active {
     transform: scale(0.97);
   }
-}
-
-@keyframes capsuleFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
 }
 
 @media (max-width: 780px) {
