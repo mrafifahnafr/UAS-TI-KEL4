@@ -278,6 +278,8 @@ textarea {
 
 .nav-auth-btn.primary {
   background: var(--grad-cta);
+  background-repeat: no-repeat;
+  background-origin: border-box;
   border: none;
 }
 
@@ -380,8 +382,6 @@ textarea {
   font-weight: 700;
   font-size: 0.95rem;
   border: 2px solid transparent;
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
   cursor: pointer;
   transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
@@ -397,7 +397,9 @@ textarea {
 
 .btn-cta {
   background: var(--grad-cta);
-  border-color: transparent;
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-size: 100% 100%;
   border: none;
   color: #ffffff;
   box-shadow: 0 10px 26px rgba(162, 12, 188, 0.35);
