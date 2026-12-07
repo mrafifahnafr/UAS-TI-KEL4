@@ -42,7 +42,7 @@ Website ini terdiri dari 8 halaman HTML yang saling terhubung:
    - **Sewa per Jam (Bebas Pilih):** memilih tanggal lalu menentukan jam mulai sampai jam selesai lewat *dropdown* atau klik langsung kotak slot waktu (hijau = tersedia, merah = terisi, abu = lewat).
    - **Recording per Sif (6 Jam):** memilih sif rekaman 6 jam bersama sound engineer, ditambah opsi tambahan Mixing/Mastering dan dokumentasi video 4K.
    
-   Setelah mengisi data penyewa (Nama, No. WhatsApp, Email), memilih metode pembayaran, dan menekan tombol bayar, sistem langsung menyimpan data ke `localStorage`, mengunci jam yang dipesan, dan menampilkan **Order Receipt** yang bisa dicetak atau disalin ke WhatsApp.
+   Setelah mengisi data penyewa (Nama, No. WhatsApp, Email), memilih metode pembayaran, dan menekan tombol bayar, sistem langsung menyimpan data ke `localStorage`, mengunci jam yang dipesan, dan menampilkan **Order Receipt** yang bisa dicetak atau dikirim langsung ke WhatsApp admin.
 5. **`testimoni.html` (Testimoni & Ulasan)**  
    Halaman untuk memberi ulasan dan rating bintang 1 sampai 5, melihat grafik distribusi rating, memfilter ulasan per studio, serta menghapus ulasan yang baru dibuat.
 6. **`login.html` (Masuk Akun)**  
@@ -73,7 +73,7 @@ Sebagai mahasiswa Prodi Produksi Media, aktivitas seperti latihan band, bikin co
 - Registrasi, login, logout, dan pengisian otomatis data penyewa saat booking menggunakan `localStorage` dan `sessionStorage`.
 - Kalender bulanan interaktif, pilihan slot jam bebas (*dari jam - sampai jam*), dan pilihan paket sif dengan proteksi agar jadwal tidak bentrok.
 - Hitung total biaya otomatis (durasi/sif, layanan tambahan recording, serta kode promo `MUSIO10`, `MAHASISWA`, `NEWBAND`).
-- Tampilan *Order Receipt* otomatis yang bisa dicetak/simpan PDF dan disalin ke WhatsApp.
+- Tampilan *Order Receipt* otomatis yang bisa dicetak/simpan PDF dan dikirim langsung ke WhatsApp admin (`wa.me`).
 - Pencarian, filter kategori, pengurutan katalog studio, dan *lightbox* galeri foto.
 - F.A.Q *accordion* dengan animasi piringan CD berputar.
 - Pemutar audio preview studio berbasis Web Audio API (play/pause, pilih studio, equalizer animasi, dan pengatur volume, bisa berjalan offline).

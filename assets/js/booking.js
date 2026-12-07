@@ -660,7 +660,7 @@ function openReceiptModal(booking) {
     </div>
     <div class="receipt-actions">
       <button type="button" class="btn btn-cta btn-sm" id="printReceiptBtn">Cetak / Simpan PDF</button>
-      <button type="button" class="btn btn-book btn-sm" id="copyWaReceiptBtn">Salin untuk WhatsApp</button>
+      <button type="button" class="btn btn-book btn-sm" id="sendWaReceiptBtn">Kirim ke WhatsApp</button>
       <a href="riwayat.html" class="btn btn-outline btn-sm">Lihat Riwayat</a>
     </div>
   `;
@@ -674,21 +674,22 @@ function openReceiptModal(booking) {
   };
 
   document.getElementById("printReceiptBtn").onclick = () => window.print();
-  document.getElementById("copyWaReceiptBtn").onclick = () => {
+  document.getElementById("sendWaReceiptBtn").onclick = () => {
     const text = [
+      `Halo Admin Musio Studio, saya ingin konfirmasi booking:`,
+      ``,
       `*ORDER RECEIPT — MUSIO STUDIO*`,
       `Kode Booking: ${booking.code}`,
       `Nama: ${booking.customerName}`,
-      `No. Whatsapp: ${booking.whatsapp}`,
+      `No. WhatsApp: ${booking.whatsapp}`,
+      `Email: ${booking.email}`,
       `Studio: ${booking.studioName} (${booking.serviceName})`,
       `Hari/Tanggal: ${formatTanggalIndo(booking.date)}`,
       `Waktu: ${booking.timeLabel}`,
       `Total: ${formatRupiah(booking.total)} (${booking.paymentMethod})`
     ].join("\n");
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(() => showToast("Detail Order Receipt disalin ke clipboard!", "success"));
-    } else {
-      showToast("Gunakan tombol Cetak untuk menyimpan struk.", "info");
-    }
+    const waUrl = `https://wa.me/${MUSIO_DATA.adminWhatsApp}?text=${encodeURIComponent(text)}`;
+    window.open(waUrl, "_blank", "noopener");
+    showToast("Membuka WhatsApp dengan detail Order Receipt...", "success");
   };
 }
