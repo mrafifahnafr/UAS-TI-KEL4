@@ -403,7 +403,13 @@ function initHomeInteractiveSections() {
             <span>NPM: ${member.id}</span>
             <span class="barcode-strip" aria-hidden="true"></span>
           </div>
-          <div class="crew-avatar">${member.initials}</div>
+          <div class="crew-avatar">
+            ${
+              member.photo
+                ? `<img src="${member.photo}" alt="${member.name}" loading="lazy">`
+                : member.initials
+            }
+          </div>
           <div class="crew-info">
             <h4>${member.name}</h4>
             <p>${member.role}</p>

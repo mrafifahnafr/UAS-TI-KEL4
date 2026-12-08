@@ -188,10 +188,10 @@ const MUSIO_DATA = {
   crew: [
     { id: "2606891011", initials: "MR", name: "Muhammad Rafif Ahnaf Rabani", role: "Git Manager & Developer" },
     { id: "2606865392", initials: "NF", name: "Nabil Fakhri Dumayana", role: "Alur Fitur & Pembuatan PPT" },
-    { id: "2606867416", initials: "VA", name: "Valezka Alifia Zara", role: "UI/UX Designer" },
+    { id: "2606867416", initials: "VA", photo: "assets/images/crew-valez.jpg", name: "Valezka Alifia Zara", role: "UI/UX Designer" },
     { id: "2606891535", initials: "RA", name: "Rayzan Alzena Sakhi", role: "Alur Fitur & Pembuatan PPT" },
-    { id: "2606865114", initials: "MF", name: "Muhammad Faiq Hardani", role: "Lead Developer & Git" },
-    { id: "2606891762", initials: "SN", name: "Shahla Nadine Alamudi", role: "UI/UX Designer" }
+    { id: "2606865114", initials: "MF", photo: "assets/images/crew-faiq.jpg", name: "Muhammad Faiq Hardani", role: "Lead Developer & Git" },
+    { id: "2606891762", initials: "SN", photo: "assets/images/crew-shahla.jpg", name: "Shahla Nadine Alamudi", role: "UI/UX Designer" }
   ],
 
   defaultReviews: [
