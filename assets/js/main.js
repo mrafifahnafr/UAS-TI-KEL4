@@ -145,7 +145,7 @@ function initSoundEffects() {
   // Global delegated sound listener on click (hanya bunyi saat benar-benar diklik/tap, bukan saat scroll di HP)
   document.addEventListener("click", (e) => {
     const target = e.target.closest(
-      "button, a.btn, a.nav-auth-btn, .canva-tab a, .note-head-btn, .studio-capsule"
+      "button, a.btn, a.nav-auth-btn, .canva-tab a, .note-head-btn, .studio-capsule, .studio-card-img, .gallery-main, .gallery-item, .scroll-down-cue"
     );
     if (!target || target.disabled) return;
     if (target.id === "sfxToggleBtn" || target.id === "audioPlayBtn") return;
@@ -175,7 +175,9 @@ function initSoundEffects() {
     }
 
     // Beri jeda singkat (180ms) pada link pindah halaman agar denting nada kalimba terdengar utuh
-    const link = e.target.closest("a.btn, a.nav-auth-btn, .canva-tab a, .note-head-btn, .studio-capsule");
+    const link = e.target.closest(
+      "a.btn, a.nav-auth-btn, .canva-tab a, .note-head-btn, .studio-capsule, .studio-card-img"
+    );
     if (!link || !MusioSFX.isEnabled()) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     const href = link.getAttribute("href");
