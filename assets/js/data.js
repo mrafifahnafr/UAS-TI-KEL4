@@ -333,33 +333,7 @@ function setCurrentUser(user, remember = true) {
 
 function getBookings() {
   const raw = localStorage.getItem(STORAGE_KEYS.BOOKINGS);
-  if (raw) return JSON.parse(raw);
-  const today = getTodayISO();
-  const seed = [
-    {
-      code: "MS-DEMO-1600",
-      userId: "usr-seed-public",
-      studioId: "pop",
-      studioName: "POP Studio",
-      serviceType: "per_jam",
-      serviceName: "Sewa per Jam (Bebas Pilih)",
-      date: today,
-      hours: [16],
-      timeLabel: "16:00 - 17:00 WIB (1 Jam)",
-      customerName: "Band Senja",
-      email: "senja@band.id",
-      whatsapp: "081299887766",
-      paymentMethod: "QRIS",
-      promoCode: "",
-      discount: 0,
-      subtotal: 95000,
-      total: 95000,
-      status: "paid",
-      createdAt: new Date().toISOString()
-    }
-  ];
-  localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(seed));
-  return seed;
+  return raw ? JSON.parse(raw) : [];
 }
 
 function saveBookings(bookings) {
