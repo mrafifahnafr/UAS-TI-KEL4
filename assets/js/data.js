@@ -186,12 +186,12 @@ const MUSIO_DATA = {
   ],
 
   crew: [
-    { id: "0001", initials: "MR", name: "Muhammad Rafif Ahnaf Rabani", role: "Git Manager & Developer" },
-    { id: "0002", initials: "NF", name: "Nabil Fakhri Dumayana", role: "Konten & Quality Assurance" },
-    { id: "0003", initials: "VA", name: "Valezka Alifia Zara", role: "UI/UX Designer" },
-    { id: "0004", initials: "RA", name: "Rayzan Alzena Sakhi", role: "Alur Fitur & Presentasi" },
-    { id: "0005", initials: "MF", name: "Muhammad Faiq Hardani", role: "Lead Developer & Git" },
-    { id: "0006", initials: "SN", name: "Shahla Nadine Alamudi", role: "UI/UX Designer" }
+    { id: "2606891011", initials: "MR", name: "Muhammad Rafif Ahnaf Rabani", role: "Git Manager & Developer" },
+    { id: "2606865392", initials: "NF", name: "Nabil Fakhri Dumayana", role: "Konten & Quality Assurance" },
+    { id: "2606867416", initials: "VA", name: "Valezka Alifia Zara", role: "UI/UX Designer" },
+    { id: "2606891535", initials: "RA", name: "Rayzan Alzena Sakhi", role: "Alur Fitur & Presentasi" },
+    { id: "2606865114", initials: "MF", name: "Muhammad Faiq Hardani", role: "Lead Developer & Git" },
+    { id: "2606891762", initials: "SN", name: "Shahla Nadine Alamudi", role: "UI/UX Designer" }
   ],
 
   defaultReviews: [
@@ -271,6 +271,16 @@ function formatTanggalIndo(isoDate) {
   return `${days[dt.getDay()]}, ${d} ${months[m - 1]} ${y}`;
 }
 
+function hashPassword(str) {
+  let hash = 2166136261;
+  const input = "musio_salt_" + String(str || "");
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return "h_" + (hash >>> 0).toString(16).padStart(8, "0");
+}
+
 function getUsers() {
   const raw = localStorage.getItem(STORAGE_KEYS.USERS);
   if (raw) return JSON.parse(raw);
@@ -281,7 +291,7 @@ function getUsers() {
       username: "musisi",
       email: "demo@musiostudio.id",
       whatsapp: "081234567890",
-      password: "musio123"
+      passwordHash: hashPassword("musio123")
     }
   ];
   localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(seed));
@@ -328,6 +338,7 @@ function getBookings() {
   const seed = [
     {
       code: "MS-DEMO-1600",
+      userId: "usr-seed-public",
       studioId: "pop",
       studioName: "POP Studio",
       serviceType: "per_jam",

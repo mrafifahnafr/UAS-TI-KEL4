@@ -66,11 +66,12 @@ function initLoginForm() {
     if (!valid) return;
 
     const users = getUsers();
+    const hashedInput = hashPassword(password);
     const matched = users.find(
       (u) =>
         (u.email.toLowerCase() === identifier.toLowerCase() ||
           u.username.toLowerCase() === identifier.toLowerCase()) &&
-        u.password === password
+        (u.passwordHash === hashedInput || u.password === password)
     );
 
     if (!matched) {
@@ -172,7 +173,7 @@ function initRegisterForm() {
       username,
       email,
       whatsapp,
-      password
+      passwordHash: hashPassword(password)
     };
     users.push(newUser);
     saveUsers(users);

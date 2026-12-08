@@ -12,6 +12,27 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function initBookingApp() {
+  const user = getCurrentUser();
+  const root = document.getElementById("bookingPageRoot");
+  if (!user && root) {
+    const redirectTarget = encodeURIComponent(window.location.pathname.split("/").pop() + window.location.search);
+    root.innerHTML = `
+      <section class="auth-page-wrap" style="min-height:60vh;">
+        <div class="auth-card" style="text-align:center; max-width:520px;">
+          <h1 style="font-size:2.1rem;">Login Diperlukan</h1>
+          <p class="auth-subtitle" style="margin-bottom:22px;">
+            Silakan <strong>Masuk</strong> atau <strong>Daftar akun</strong> terlebih dahulu sebelum melakukan pemesanan studio agar jadwal dan <em>Order Receipt</em> tercatat atas nama akun Anda.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
+            <a href="login.html?redirect=${redirectTarget}" class="btn btn-cta" style="min-width:150px;">Masuk</a>
+            <a href="register.html" class="btn btn-outline" style="min-width:150px;">Daftar Akun</a>
+          </div>
+        </div>
+      </section>
+    `;
+    return;
+  }
+
   const params = new URLSearchParams(window.location.search);
   const initialStudioId = params.get("studio") || "pop";
   const initialService = ["per_sif", "per_jam", "recording"].includes(params.get("service"))
@@ -51,7 +72,6 @@ function initBookingApp() {
   const custNameInput = document.getElementById("custName");
   const custWhatsappInput = document.getElementById("custWhatsapp");
   const custEmailInput = document.getElementById("custEmail");
-  const user = getCurrentUser();
   if (user) {
     if (custNameInput) custNameInput.value = user.fullName || "";
     if (custEmailInput) custEmailInput.value = user.email || "";
@@ -590,6 +610,7 @@ function initBookingApp() {
       const code = `MS-${state.selectedDate.replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 9000)}`;
       const newBooking = {
         code,
+        userId: user.id,
         studioId: order.studio.id,
         studioName: order.studio.name,
         serviceType: state.serviceType,

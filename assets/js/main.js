@@ -302,9 +302,9 @@ function renderAuthNav() {
   const noteLeft = document.getElementById("heroNoteLeft");
   const noteRight = document.getElementById("heroNoteRight");
   if (noteLeft && noteRight && user) {
-    noteLeft.textContent = "sewa";
+    noteLeft.textContent = "Sewa";
     noteLeft.href = "sewa.html";
-    noteRight.textContent = "riwayat";
+    noteRight.textContent = "Riwayat";
     noteRight.href = "riwayat.html";
   }
 }
@@ -398,7 +398,7 @@ function initHomeInteractiveSections() {
         (member) => `
         <article class="crew-card">
           <div class="crew-pass-top">
-            <span>ID: ${member.id}</span>
+            <span>NPM: ${member.id}</span>
             <span class="barcode-strip" aria-hidden="true"></span>
           </div>
           <div class="crew-avatar">${member.initials}</div>

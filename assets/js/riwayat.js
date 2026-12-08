@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function initRiwayatPage() {
+  const user = getCurrentUser();
   const listMount = document.getElementById("historyListMount");
   const statTotalBookings = document.getElementById("statTotalBookings");
   const statTotalHours = document.getElementById("statTotalHours");
@@ -15,8 +16,36 @@ function initRiwayatPage() {
   const filterBtns = document.querySelectorAll(".history-filter-chip");
   let activeFilter = "all";
 
+  if (!user) {
+    const mainEl = document.querySelector("main.container");
+    if (mainEl) {
+      mainEl.innerHTML = `
+        <section class="auth-page-wrap" style="min-height:60vh;">
+          <div class="auth-card" style="text-align:center; max-width:520px;">
+            <h1 style="font-size:2.1rem;">Login Diperlukan</h1>
+            <p class="auth-subtitle" style="margin-bottom:22px;">
+              Silakan <strong>Masuk</strong> atau <strong>Daftar akun</strong> terlebih dahulu untuk melihat riwayat booking dan <em>Order Receipt</em> milik akun Anda.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
+              <a href="login.html?redirect=riwayat.html" class="btn btn-cta" style="min-width:150px;">Masuk</a>
+              <a href="register.html" class="btn btn-outline" style="min-width:150px;">Daftar Akun</a>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+    return;
+  }
+
+  const getMyBookings = () =>
+    getBookings().filter(
+      (b) =>
+        b.userId === user.id ||
+        (!b.userId && b.email && user.email && b.email.toLowerCase() === user.email.toLowerCase())
+    );
+
   const renderHistory = () => {
-    const all = getBookings();
+    const all = getMyBookings();
     const paid = all.filter((b) => b.status === "paid");
 
     if (statTotalBookings) statTotalBookings.textContent = paid.length;
