@@ -71,7 +71,7 @@ Sebagai mahasiswa Prodi Produksi Media, aktivitas seperti latihan band, bikin co
 
 ### 6. Fitur Interaktif & Tools yang Digunakan
 **Fitur Interaktif (Vanilla JavaScript):**
-- Registrasi, login, logout, dan pengisian otomatis data penyewa saat booking menggunakan `localStorage` dan `sessionStorage`.
+- Registrasi, login, logout, hashing password, proteksi wajib login (untuk booking, riwayat, dan kirim ulasan), isolasi riwayat per akun, serta pengisian otomatis data penyewa menggunakan `localStorage` dan `sessionStorage`.
 - Kalender bulanan interaktif, pilihan slot jam bebas (*dari jam - sampai jam*), dan pilihan paket sif dengan proteksi agar jadwal tidak bentrok.
 - Hitung total biaya otomatis (durasi/sif, layanan tambahan recording, serta kode promo `MUSIO10`, `MAHASISWA`, `NEWBAND`).
 - Tampilan *Order Receipt* otomatis yang bisa dicetak/simpan PDF dan dikirim langsung ke WhatsApp admin (`wa.me`).
@@ -112,14 +112,17 @@ UAS-TI-KEL4/
 │   │   ├── booking.js       # Logika Kalender, Slot Waktu, Total & Order Receipt
 │   │   ├── testimoni.js     # Logika Review Bintang, Grafik Rating & Filter
 │   │   └── riwayat.js       # Logika Riwayat Booking & Pembatalan Slot
-│   └── images/              # Seluruh aset logo dan foto studio (lokal)
+│   └── images/              # Seluruh aset logo, foto studio & foto anggota (lokal)
 │       ├── logo.svg
 │       ├── studio-pop.jpg
 │       ├── studio-rnb.jpg
 │       ├── studio-rockhard.jpg
 │       ├── studio-recording.jpg
 │       ├── studio-mic.jpg
-│       └── studio-guitar.jpg
+│       ├── studio-guitar.jpg
+│       ├── crew-faiq.jpg
+│       ├── crew-valez.jpg
+│       └── crew-shahla.jpg
 └── README.md
 ```
 
