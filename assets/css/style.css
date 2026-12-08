@@ -220,10 +220,22 @@ textarea {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
 }
 
-.canva-tab:nth-child(1) a { background: linear-gradient(180deg, #aa7d2e 0%, #8b631f 100%); }
-.canva-tab:nth-child(2) a { background: linear-gradient(180deg, #c59848 0%, #a57b31 100%); }
-.canva-tab:nth-child(3) a { background: linear-gradient(180deg, #ccb07f 0%, #ad905f 100%); color: #fff; }
-.canva-tab:nth-child(4) a { background: linear-gradient(180deg, #a26b39 0%, #815127 100%); }
+.canva-tab:nth-child(1) a {
+  background: linear-gradient(180deg, #aa7d2e 0%, #8b631f 100%);
+}
+
+.canva-tab:nth-child(2) a {
+  background: linear-gradient(180deg, #c59848 0%, #a57b31 100%);
+}
+
+.canva-tab:nth-child(3) a {
+  background: linear-gradient(180deg, #ccb07f 0%, #ad905f 100%);
+  color: #fff;
+}
+
+.canva-tab:nth-child(4) a {
+  background: linear-gradient(180deg, #a26b39 0%, #815127 100%);
+}
 
 .canva-tab a:hover {
   transform: translateY(-2px);
@@ -387,14 +399,12 @@ textarea {
 
 .section-divider {
   height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 240, 210, 0.26) 22%,
-    rgba(246, 201, 99, 0.55) 50%,
-    rgba(255, 240, 210, 0.26) 78%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 240, 210, 0.26) 22%,
+      rgba(246, 201, 99, 0.55) 50%,
+      rgba(255, 240, 210, 0.26) 78%,
+      transparent 100%);
   margin-inline: auto;
   width: min(1180px, 92%);
 }
@@ -585,8 +595,15 @@ textarea {
 }
 
 @keyframes clefSway {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-8px) rotate(2.5deg); }
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(2.5deg);
+  }
 }
 
 .staff-capsules {
@@ -612,9 +629,20 @@ textarea {
   animation: capsuleFloat 4.2s ease-in-out infinite;
 }
 
-.studio-capsule:nth-child(1) { --capsule-y: -28px; animation-delay: 0s; }
-.studio-capsule:nth-child(2) { --capsule-y: 44px; animation-delay: 0.7s; }
-.studio-capsule:nth-child(3) { --capsule-y: -22px; animation-delay: 1.4s; }
+.studio-capsule:nth-child(1) {
+  --capsule-y: -28px;
+  animation-delay: 0s;
+}
+
+.studio-capsule:nth-child(2) {
+  --capsule-y: 44px;
+  animation-delay: 0.7s;
+}
+
+.studio-capsule:nth-child(3) {
+  --capsule-y: -22px;
+  animation-delay: 1.4s;
+}
 
 .studio-capsule:hover {
   animation-play-state: paused;
@@ -625,8 +653,15 @@ textarea {
 }
 
 @keyframes capsuleFloat {
-  0%, 100% { transform: translateY(var(--capsule-y)); }
-  50% { transform: translateY(calc(var(--capsule-y) - 9px)); }
+
+  0%,
+  100% {
+    transform: translateY(var(--capsule-y));
+  }
+
+  50% {
+    transform: translateY(calc(var(--capsule-y) - 9px));
+  }
 }
 
 .studio-capsule img {
@@ -665,8 +700,15 @@ textarea {
 }
 
 @keyframes noteIdleSway {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(2.5deg); }
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(2.5deg);
+  }
 }
 
 .note-stem-svg {
@@ -712,9 +754,19 @@ textarea {
 }
 
 @keyframes noteBounce {
-  0%, 100% { transform: translateY(0); }
-  40% { transform: translateY(-6px); }
-  70% { transform: translateY(2px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-6px);
+  }
+
+  70% {
+    transform: translateY(2px);
+  }
 }
 
 .note-playing {
@@ -837,8 +889,15 @@ textarea {
 }
 
 @keyframes floatDown {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(6px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
 }
 
 /* Custom Media Player (Web Audio API Acoustic Studio Preview) */
@@ -864,7 +923,7 @@ textarea {
   margin-bottom: 14px;
 }
 
-.audio-player-top > div {
+.audio-player-top>div {
   min-width: 0;
   max-width: 100%;
   overflow-wrap: break-word;
@@ -942,13 +1001,26 @@ textarea {
   animation: eqBounce 0.7s ease-in-out infinite alternate;
 }
 
-.visualizer-bars.playing span:nth-child(odd) { animation-duration: 0.52s; }
-.visualizer-bars.playing span:nth-child(3n) { animation-duration: 0.85s; }
-.visualizer-bars.playing span:nth-child(4n) { animation-duration: 0.63s; }
+.visualizer-bars.playing span:nth-child(odd) {
+  animation-duration: 0.52s;
+}
+
+.visualizer-bars.playing span:nth-child(3n) {
+  animation-duration: 0.85s;
+}
+
+.visualizer-bars.playing span:nth-child(4n) {
+  animation-duration: 0.63s;
+}
 
 @keyframes eqBounce {
-  0% { height: 6px; }
-  100% { height: 28px; }
+  0% {
+    height: 6px;
+  }
+
+  100% {
+    height: 28px;
+  }
 }
 
 .volume-wrap {
@@ -1019,17 +1091,15 @@ textarea {
   border-radius: 50%;
   flex-shrink: 0;
   position: relative;
-  background: conic-gradient(
-    from 20deg,
-    #d8dee9,
-    #a5f3fc,
-    #fbcfe8,
-    #fde68a,
-    #c4b5fd,
-    #e2e8f0,
-    #99f6e4,
-    #d8dee9
-  );
+  background: conic-gradient(from 20deg,
+      #d8dee9,
+      #a5f3fc,
+      #fbcfe8,
+      #fde68a,
+      #c4b5fd,
+      #e2e8f0,
+      #99f6e4,
+      #d8dee9);
   box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.25), 0 4px 10px rgba(0, 0, 0, 0.28);
   transition: transform 0.5s ease;
 }
@@ -1048,8 +1118,13 @@ textarea {
 }
 
 @keyframes spinDisc {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .faq-answer {
@@ -1102,11 +1177,9 @@ textarea {
 
 .dibalik-layar-board {
   background:
-    repeating-linear-gradient(
-      180deg,
+    repeating-linear-gradient(180deg,
       rgba(255, 255, 255, 0.018) 0 1px,
-      transparent 1px 4px
-    ),
+      transparent 1px 4px),
     linear-gradient(180deg, #1d1828 0%, #100e17 100%);
   border-radius: 22px;
   padding: 26px 22px 22px;
@@ -1161,13 +1234,11 @@ textarea {
 .barcode-strip {
   height: 14px;
   width: 64px;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.85) 0 2px,
-    transparent 2px 4px,
-    rgba(255, 255, 255, 0.85) 4px 5px,
-    transparent 5px 8px
-  );
+  background: repeating-linear-gradient(90deg,
+      rgba(255, 255, 255, 0.85) 0 2px,
+      transparent 2px 4px,
+      rgba(255, 255, 255, 0.85) 4px 5px,
+      transparent 5px 8px);
   opacity: 0.72;
 }
 
@@ -1794,10 +1865,21 @@ textarea {
   display: inline-block;
 }
 
-.dot-green { background: #22c55e; }
-.dot-red { background: #ef4444; }
-.dot-gray { background: #64748b; }
-.dot-purple { background: #a20cbc; }
+.dot-green {
+  background: #22c55e;
+}
+
+.dot-red {
+  background: #ef4444;
+}
+
+.dot-gray {
+  background: #64748b;
+}
+
+.dot-purple {
+  background: #a20cbc;
+}
 
 /* Shift Cards (3-Hour & 6-Hour Recording Shifts) */
 .shift-grid {
@@ -2220,7 +2302,7 @@ textarea {
   overflow: hidden;
 }
 
-.strength-meter > span {
+.strength-meter>span {
   display: block;
   height: 100%;
   width: 0;
@@ -2371,12 +2453,24 @@ textarea {
   animation: slideInToast 0.28s ease;
 }
 
-.toast.error { border-left-color: #ef4444; }
-.toast.success { border-left-color: #22c55e; }
+.toast.error {
+  border-left-color: #ef4444;
+}
+
+.toast.success {
+  border-left-color: #22c55e;
+}
 
 @keyframes slideInToast {
-  from { opacity: 0; transform: translateX(30px); }
-  to { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 /* ==========================================================================
@@ -2497,8 +2591,15 @@ textarea {
    PRINT STYLE FOR ORDER RECEIPT
    ========================================================================== */
 @media print {
-  body * { visibility: hidden; }
-  #receiptPrintable, #receiptPrintable * { visibility: visible; }
+  body * {
+    visibility: hidden;
+  }
+
+  #receiptPrintable,
+  #receiptPrintable * {
+    visibility: visible;
+  }
+
   #receiptPrintable {
     position: fixed;
     inset: 0;
@@ -2532,6 +2633,7 @@ textarea {
 }
 
 @media (max-width: 980px) {
+
   .studio-grid,
   .service-strip,
   .booking-layout,
@@ -2584,6 +2686,7 @@ textarea {
 }
 
 @media (hover: none) {
+
   .studio-capsule:active,
   .studio-card:active {
     transform: scale(0.97);
