@@ -21,26 +21,30 @@
   --gold-mid: #b88c3d;
   --gold-soft: #bfa372;
   --studio-gray: #a6a6a6;
-  --title-silver: #d9dce2;
+  --title-silver: #f2eef6;
   --magenta-neon: #a20cbc;
   --blue-electric: #0e3ebb;
 
-  --text-light: #f8f5fb;
-  --text-muted: rgba(248, 245, 251, 0.78);
-  --card-bg: rgba(74, 17, 70, 0.88);
-  --card-bg-solid: #4d1349;
-  --panel-dark: #111116;
-  --border-subtle: rgba(255, 255, 255, 0.18);
-  --border-strong: rgba(255, 255, 255, 0.45);
+  --text-light: #faf7fc;
+  --text-muted: rgba(248, 243, 252, 0.78);
+  --card-bg: rgba(58, 13, 56, 0.78);
+  --card-bg-solid: #431040;
+  --panel-dark: #121018;
+  --border-subtle: rgba(255, 248, 236, 0.16);
+  --border-strong: rgba(255, 248, 236, 0.36);
 
-  --grad-page: linear-gradient(95deg, #6d107e 0%, #731386 16%, #8c3d62 46%, #b57b2a 78%, #c89116 100%);
-  --grad-input: linear-gradient(180deg, #9511b4 0%, #5820bd 55%, #0e3ebb 100%);
-  --grad-input-h: linear-gradient(90deg, #a20cbc 0%, #5a22bc 55%, #0e3ebb 100%);
-  --grad-cta: linear-gradient(90deg, #e021d0 0%, #c83ab8 32%, #e87a24 78%, #f0951d 100%);
-  --grad-book: linear-gradient(90deg, #6a139c 0%, #a20cbc 42%, #2933b8 82%, #0e3ebb 100%);
+  --grad-page:
+    radial-gradient(circle at 12% 18%, rgba(162, 12, 188, 0.34), transparent 46%),
+    radial-gradient(circle at 88% 22%, rgba(232, 174, 52, 0.32), transparent 48%),
+    radial-gradient(circle at 52% 88%, rgba(84, 20, 80, 0.42), transparent 55%),
+    linear-gradient(100deg, #5d0f6e 0%, #731386 18%, #85385c 48%, #ad7226 78%, #c89116 100%);
+  --grad-input: linear-gradient(135deg, rgba(122, 18, 146, 0.84) 0%, rgba(69, 28, 152, 0.88) 54%, rgba(14, 62, 187, 0.86) 100%);
+  --grad-input-h: linear-gradient(95deg, #9714b3 0%, #5621b8 55%, #0e3ebb 100%);
+  --grad-cta: linear-gradient(92deg, #d624c8 0%, #bd38ad 34%, #de7423 76%, #e8911e 100%);
+  --grad-book: linear-gradient(95deg, #621394 0%, #9614b3 44%, #2534b2 82%, #0e3ebb 100%);
 
-  --shadow-card: 0 18px 42px rgba(24, 5, 28, 0.42);
-  --shadow-soft: 0 8px 24px rgba(18, 4, 22, 0.28);
+  --shadow-card: 0 20px 48px rgba(18, 4, 22, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-soft: 0 10px 28px rgba(18, 4, 22, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   --radius-xl: 26px;
   --radius-lg: 18px;
   --radius-md: 12px;
@@ -77,9 +81,28 @@ body {
   background: var(--grad-page);
   background-attachment: fixed;
   min-height: 100vh;
-  line-height: 1.6;
+  line-height: 1.65;
   overflow-x: hidden;
   max-width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tekstur grain analog halus agar gradasi terasa hangat & natural */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgba(200, 145, 22, 0.55);
+  color: #ffffff;
 }
 
 main {
@@ -115,15 +138,17 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: linear-gradient(90deg, #541450 0%, #5e1758 55%, #6a2f3a 100%);
-  border-bottom: 5px solid var(--purple-dark);
-  box-shadow: 0 4px 20px rgba(24, 5, 28, 0.35);
+  background: linear-gradient(92deg, rgba(68, 15, 65, 0.92) 0%, rgba(84, 20, 80, 0.92) 55%, rgba(98, 42, 52, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 240, 210, 0.16);
+  box-shadow: 0 8px 28px rgba(18, 4, 22, 0.34);
 }
 
 .header-stripe {
-  height: 5px;
-  background: rgba(84, 20, 80, 0.85);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  height: 3px;
+  background: linear-gradient(90deg, #541450 0%, #c89116 50%, #541450 100%);
+  opacity: 0.72;
 }
 
 .nav-bar {
@@ -183,30 +208,33 @@ textarea {
   justify-content: center;
   min-width: 118px;
   padding: 10px 22px 11px;
-  border-radius: 22px 22px 0 0;
+  border-radius: 18px 18px 0 0;
   font-weight: 700;
-  font-size: 0.96rem;
-  color: #ffffff;
-  letter-spacing: 0.3px;
-  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  font-size: 0.94rem;
+  color: #fffdf8;
+  letter-spacing: 0.25px;
+  border: 1px solid rgba(255, 248, 230, 0.24);
+  border-bottom: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
 }
 
-.canva-tab:nth-child(1) a { background: var(--gold-deep); }
-.canva-tab:nth-child(2) a { background: var(--gold-mid); }
-.canva-tab:nth-child(3) a { background: var(--gold-soft); color: #fff; }
-.canva-tab:nth-child(4) a { background: #8f5c30; }
+.canva-tab:nth-child(1) a { background: linear-gradient(180deg, #aa7d2e 0%, #8b631f 100%); }
+.canva-tab:nth-child(2) a { background: linear-gradient(180deg, #c59848 0%, #a57b31 100%); }
+.canva-tab:nth-child(3) a { background: linear-gradient(180deg, #ccb07f 0%, #ad905f 100%); color: #fff; }
+.canva-tab:nth-child(4) a { background: linear-gradient(180deg, #a26b39 0%, #815127 100%); }
 
 .canva-tab a:hover {
   transform: translateY(-2px);
-  filter: brightness(1.08);
+  filter: brightness(1.07);
 }
 
 .canva-tab a.active {
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 5px;
   text-decoration-thickness: 2px;
-  box-shadow: 0 -4px 16px rgba(200, 145, 22, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 -4px 18px rgba(200, 145, 22, 0.38);
   filter: brightness(1.1);
 }
 
@@ -340,28 +368,35 @@ textarea {
   font-weight: 700;
   text-transform: uppercase;
   color: var(--title-silver);
-  letter-spacing: 1px;
+  letter-spacing: 1.4px;
   line-height: 1.02;
-  text-shadow: 0 4px 18px rgba(34, 6, 40, 0.35);
+  text-shadow: 0 6px 24px rgba(26, 5, 32, 0.32);
 }
 
 .studio-eyebrow {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.4vw, 2.1rem);
-  color: #c4c2c8;
-  letter-spacing: 0.6px;
+  font-size: clamp(1.25rem, 2.2vw, 1.95rem);
+  color: rgba(244, 232, 212, 0.88);
+  letter-spacing: 1.2px;
   font-weight: 600;
 }
 
 .section-pad {
-  padding: clamp(52px, 7vw, 90px) 0;
+  padding: clamp(56px, 7.5vw, 96px) 0;
 }
 
 .section-divider {
-  height: 8px;
-  background: var(--purple-dark);
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 240, 210, 0.26) 22%,
+    rgba(246, 201, 99, 0.55) 50%,
+    rgba(255, 240, 210, 0.26) 78%,
+    transparent 100%
+  );
+  margin-inline: auto;
+  width: min(1180px, 92%);
 }
 
 /* Reveal on Scroll Animation */
@@ -409,29 +444,40 @@ textarea {
   background-size: 100% 100%;
   border: none;
   color: #ffffff;
-  box-shadow: 0 10px 26px rgba(162, 12, 188, 0.35);
+  box-shadow: 0 10px 24px rgba(34, 6, 40, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.btn-cta:hover {
+  box-shadow: 0 14px 30px rgba(34, 6, 40, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
 
 .btn-book {
   background: var(--grad-book);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-size: 100% 100%;
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.55);
-  letter-spacing: 1px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  letter-spacing: 1.2px;
   text-transform: uppercase;
-  box-shadow: 0 10px 26px rgba(14, 62, 187, 0.35);
+  box-shadow: 0 12px 28px rgba(14, 24, 90, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .btn-google {
   background: var(--grad-input-h);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-size: 100% 100%;
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 8px 20px rgba(14, 24, 90, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   width: 100%;
 }
 
 .btn-outline {
-  background: rgba(84, 20, 80, 0.52);
+  background: rgba(58, 13, 56, 0.56);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 248, 236, 0.38);
 }
 
 .btn-sm {
@@ -509,9 +555,9 @@ textarea {
 .staff-lines span {
   display: block;
   width: 100%;
-  height: 4px;
-  background: #0d090f;
-  opacity: 0.88;
+  height: 2.5px;
+  background: rgba(15, 6, 20, 0.74);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .staff-content {
@@ -685,19 +731,22 @@ textarea {
 
 .service-pill-card {
   background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  padding: 20px 22px;
+  padding: 22px 24px;
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: transform 0.22s ease, border-color 0.22s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .service-pill-card:hover {
   transform: translateY(-4px);
-  border-color: var(--gold-soft);
+  border-color: rgba(246, 201, 99, 0.55);
+  box-shadow: 0 18px 36px rgba(18, 4, 22, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .service-badge {
@@ -734,8 +783,9 @@ textarea {
 
 .service-price {
   font-weight: 800;
-  color: #f6c963;
+  color: #f6cf73;
   font-size: 1rem;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================
@@ -754,10 +804,13 @@ textarea {
   max-width: 820px;
   margin-inline: auto;
   text-align: left;
-  font-size: 1.06rem;
-  line-height: 1.85;
-  color: rgba(255, 255, 255, 0.9);
-  background: rgba(54, 12, 52, 0.32);
+  font-size: 1.05rem;
+  line-height: 1.88;
+  color: rgba(252, 249, 255, 0.92);
+  background: rgba(54, 12, 52, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-soft);
   padding: 28px 32px;
   border-radius: var(--radius-xl);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -925,7 +978,17 @@ textarea {
 }
 
 .faq-item {
-  border-bottom: 2px solid rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid rgba(255, 248, 236, 0.28);
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.faq-item:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.faq-item.open .faq-question {
+  color: #fde3a7;
 }
 
 .faq-question {
@@ -933,13 +996,13 @@ textarea {
   background: transparent;
   border: none;
   color: #ffffff;
-  padding: 20px 6px;
+  padding: 20px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  font-size: clamp(1.05rem, 2vw, 1.32rem);
-  font-weight: 500;
+  font-size: clamp(1.04rem, 1.9vw, 1.24rem);
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
   transition: color 0.2s ease;
@@ -1038,11 +1101,17 @@ textarea {
 }
 
 .dibalik-layar-board {
-  background: linear-gradient(180deg, #1b1824 0%, #111018 100%);
-  border-radius: var(--radius-lg);
-  padding: 24px 20px 20px;
-  border: 2px solid rgba(255, 255, 255, 0.16);
-  box-shadow: var(--shadow-card);
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.018) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(180deg, #1d1828 0%, #100e17 100%);
+  border-radius: 22px;
+  padding: 26px 22px 22px;
+  border: 1px solid rgba(255, 245, 224, 0.18);
+  box-shadow: 0 24px 54px rgba(10, 3, 14, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   position: relative;
   overflow: hidden;
 }
@@ -1220,6 +1289,8 @@ textarea {
 
 .studio-card {
   background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-radius: var(--radius-xl);
   padding: 18px;
   border: 1px solid var(--border-subtle);
@@ -1227,12 +1298,13 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .studio-card:hover {
   transform: translateY(-6px);
-  border-color: var(--gold-soft);
+  border-color: rgba(246, 201, 99, 0.58);
+  box-shadow: 0 26px 54px rgba(16, 4, 22, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .studio-card-img {
@@ -1271,7 +1343,7 @@ textarea {
   justify-content: space-between;
   gap: 8px;
   padding-bottom: 10px;
-  border-bottom: 2px solid rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(255, 248, 236, 0.24);
 }
 
 .studio-card-header h3 {
@@ -1429,20 +1501,23 @@ textarea {
 }
 
 .facility-chip {
-  padding: 8px 20px;
-  border-radius: 14px;
-  border: 1.5px solid rgba(255, 255, 255, 0.58);
-  background: rgba(255, 255, 255, 0.06);
-  font-size: 0.92rem;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 248, 236, 0.28);
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 0.88rem;
   font-weight: 600;
   color: #fff;
 }
 
 .review-card-inline {
-  border: 2px solid rgba(255, 255, 255, 0.48);
-  border-radius: 22px;
+  border: 1px solid rgba(255, 248, 236, 0.22);
+  border-radius: 20px;
   padding: 18px 22px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(45, 11, 44, 0.48);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(14, 3, 18, 0.2);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -1774,12 +1849,16 @@ textarea {
   width: 100%;
   padding: 13px 20px;
   border-radius: var(--radius-pill);
-  border: 2.5px solid rgba(215, 210, 224, 0.65);
+  border: 1.5px solid rgba(242, 234, 248, 0.36);
   background: var(--grad-input);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-size: 100% 100%;
   color: #ffffff;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: inset 0 2px 6px rgba(12, 4, 24, 0.26);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .canva-select {
@@ -2034,10 +2113,12 @@ textarea {
 
 .auth-card {
   width: min(460px, 100%);
-  background: rgba(84, 20, 80, 0.92);
-  border-radius: 30px;
+  background: rgba(58, 13, 56, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 28px;
   padding: 38px 34px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 248, 236, 0.2);
   box-shadow: var(--shadow-card);
 }
 
