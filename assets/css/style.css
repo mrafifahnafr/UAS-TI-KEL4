@@ -138,15 +138,17 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: linear-gradient(90deg, #541450 0%, #5e1758 55%, #6a2f3a 100%);
-  border-bottom: 5px solid var(--purple-dark);
-  box-shadow: 0 4px 20px rgba(24, 5, 28, 0.35);
+  background: linear-gradient(92deg, rgba(68, 15, 65, 0.92) 0%, rgba(84, 20, 80, 0.92) 55%, rgba(98, 42, 52, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 240, 210, 0.16);
+  box-shadow: 0 8px 28px rgba(18, 4, 22, 0.34);
 }
 
 .header-stripe {
-  height: 5px;
-  background: rgba(84, 20, 80, 0.85);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  height: 3px;
+  background: linear-gradient(90deg, #541450 0%, #c89116 50%, #541450 100%);
+  opacity: 0.72;
 }
 
 .nav-bar {
@@ -154,8 +156,8 @@ textarea {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 14px;
-  min-height: 68px;
+  padding-top: 12px;
+  min-height: 62px;
 }
 
 .brand-link {
@@ -205,37 +207,39 @@ textarea {
   align-items: center;
   justify-content: center;
   min-width: 118px;
-  padding: 10px 22px 11px;
-  border-radius: 22px 22px 0 0;
+  padding: 8px 22px 9px;
+  border-radius: 26px 26px 0 0;
   font-weight: 700;
-  font-size: 0.96rem;
-  color: #ffffff;
-  letter-spacing: 0.3px;
-  border: none;
-  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  font-size: 0.94rem;
+  color: #fffdf8;
+  letter-spacing: 0.25px;
+  border: 1px solid rgba(255, 248, 230, 0.22);
+  border-bottom: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transition: transform 0.22s ease, filter 0.22s ease, box-shadow 0.22s ease;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
 }
 
 .canva-tab:nth-child(1) a {
-  background: var(--gold-deep);
+  background: linear-gradient(180deg, #aa7d2e 0%, #8b631f 100%);
 }
 
 .canva-tab:nth-child(2) a {
-  background: var(--gold-mid);
+  background: linear-gradient(180deg, #c59848 0%, #a57b31 100%);
 }
 
 .canva-tab:nth-child(3) a {
-  background: var(--gold-soft);
+  background: linear-gradient(180deg, #ccb07f 0%, #ad905f 100%);
   color: #fff;
 }
 
 .canva-tab:nth-child(4) a {
-  background: #8f5c30;
+  background: linear-gradient(180deg, #a26b39 0%, #815127 100%);
 }
 
 .canva-tab a:hover {
   transform: translateY(-2px);
-  filter: brightness(1.08);
+  filter: brightness(1.07);
 }
 
 .canva-tab a.active {
