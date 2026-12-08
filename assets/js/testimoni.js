@@ -25,9 +25,22 @@ function initTestimoniPage() {
   let selectedRating = 5;
   let activeFilter = "all";
 
-  // Pre-fill author if logged in
+  // Jika belum login, ganti form kirim ulasan dengan ajakan login (daftar testimoni & grafik tetap tampil)
   const user = getCurrentUser();
-  if (user && authorInput) {
+  if (!user) {
+    form.innerHTML = `
+      <div style="text-align:center; padding:10px 6px;">
+        <h2 style="font-family:var(--font-display); font-size:1.8rem; margin-bottom:8px; color:#ffffff;">Masuk untuk Menulis Ulasan</h2>
+        <p style="color:var(--text-muted); margin-bottom:20px; font-size:0.94rem;">
+          Silakan masuk atau daftar akun Musio Studio terlebih dahulu untuk memberikan rating bintang dan ulasan.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
+          <a href="login.html?redirect=testimoni.html" class="btn btn-cta" style="min-width:150px;">Masuk</a>
+          <a href="register.html" class="btn btn-outline" style="min-width:150px;">Daftar Akun</a>
+        </div>
+      </div>
+    `;
+  } else if (authorInput) {
     authorInput.value = user.fullName || user.username;
   }
 
@@ -89,7 +102,9 @@ function initTestimoniPage() {
     listMount.innerHTML = filtered
       .map((r) => {
         const st = getStudioById(r.studioId);
-        const canDelete = r.id.startsWith("rev-user-");
+        const canDelete = Boolean(
+          user && (r.userId === user.id || (!r.userId && r.id.startsWith("rev-user-")))
+        );
         return `
           <article class="review-card-inline">
             <div class="review-user-meta">
@@ -135,38 +150,41 @@ function initTestimoniPage() {
     });
   });
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const author = authorInput.value.trim();
-    const studioId = studioSelect.value;
-    const comment = commentInput.value.trim();
+  if (user) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const author = authorInput.value.trim();
+      const studioId = studioSelect.value;
+      const comment = commentInput.value.trim();
 
-    if (author.length < 2) {
-      showToast("Masukkan nama Anda minimal 2 karakter.", "error");
-      return;
-    }
-    if (comment.length < 10) {
-      showToast("Tuliskan ulasan minimal 10 karakter.", "error");
-      return;
-    }
+      if (author.length < 2) {
+        showToast("Masukkan nama Anda minimal 2 karakter.", "error");
+        return;
+      }
+      if (comment.length < 10) {
+        showToast("Tuliskan ulasan minimal 10 karakter.", "error");
+        return;
+      }
 
-    const reviews = getReviews();
-    reviews.unshift({
-      id: "rev-user-" + Date.now(),
-      studioId,
-      author,
-      rating: selectedRating,
-      comment,
-      date: getTodayISO()
+      const reviews = getReviews();
+      reviews.unshift({
+        id: "rev-user-" + Date.now(),
+        userId: user.id,
+        studioId,
+        author,
+        rating: selectedRating,
+        comment,
+        date: getTodayISO()
+      });
+      saveReviews(reviews);
+
+      commentInput.value = "";
+      selectedRating = 5;
+      syncStars(5);
+      showToast("Terima kasih! Ulasan Anda berhasil ditambahkan.", "success");
+      renderReviewsAndStats();
     });
-    saveReviews(reviews);
-
-    commentInput.value = "";
-    selectedRating = 5;
-    syncStars(5);
-    showToast("Terima kasih! Ulasan Anda berhasil ditambahkan.", "success");
-    renderReviewsAndStats();
-  });
+  }
 
   renderReviewsAndStats();
 }
