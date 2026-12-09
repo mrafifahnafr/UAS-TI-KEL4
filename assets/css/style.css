@@ -71,10 +71,7 @@ body.dark-studio {
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
-  max-width: 100%;
   background-color: #541450;
-  overscroll-behavior-y: none;
 }
 
 body {
@@ -85,9 +82,8 @@ body {
   background-attachment: fixed;
   min-height: 100vh;
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
-  overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
