@@ -47,9 +47,9 @@ Website ini terdiri dari 8 halaman HTML yang saling terhubung:
 5. **`testimoni.html` (Testimoni & Ulasan)**  
    Halaman untuk memberi ulasan dan rating bintang 1 sampai 5, melihat grafik distribusi rating, memfilter ulasan per studio, serta menghapus ulasan yang baru dibuat.
 6. **`login.html` (Masuk Akun)**  
-   Form login memakai username/email dan password dengan opsi *Ingat saya*, modal *Lupa password*, akun demo (`musisi` / `musio123`), dan simulasi *Lanjutkan dengan Google*.
+   Tampilan *split card* modern dengan panel foto studio di kiri dan form masuk di kanan. Mendukung login menggunakan username/email dan password, opsi *Ingat saya*, modal *Lupa password*, isi cepat akun demo (`musisi` / `musio123`), dan simulasi *Lanjutkan dengan Google*.
 7. **`register.html` (Daftar Akun)**  
-   Form pendaftaran akun baru yang tersimpan di browser, lengkap dengan validasi email, format nomor WhatsApp Indonesia, dan indikator kekuatan password.
+   Tampilan *split card* modern dengan panel foto studio di kiri dan form pendaftaran 2 kolom di kanan. Data akun tersimpan di browser, lengkap dengan validasi email, format nomor WhatsApp Indonesia, dan indikator kekuatan password.
 8. **`riwayat.html` (Riwayat Booking)**  
    Menampilkan daftar semua booking yang pernah dibuat, ringkasan total jam dan transaksi, tombol buka ulang *Order Receipt*, serta tombol pembatalan yang otomatis membuka kembali slot jam di kalender.
 
@@ -64,7 +64,7 @@ Sebagai mahasiswa Prodi Produksi Media, aktivitas seperti latihan band, bikin co
 
 ### 5. Cara Pembuatan Project
 1. Merancang konsep tampilan, layout tiap halaman, dan palet warna di Canva (`#541450`, `#731386`, `#c89116`, `#9b7025`, `#b88c3d`, `#bfa372`, `#a6a6a6`, `#a20cbc`, `#0e3ebb`).
-2. Menyusun 8 halaman HTML yang saling terhubung dengan navigasi tab yang konsisten.
+2. Menyusun 8 halaman HTML yang saling terhubung dengan navbar *floating glass pill* yang konsisten di seluruh halaman.
 3. Membuat styling di `assets/css/style.css` agar tampilan sesuai desain, responsif di layar HP maupun laptop, serta rapi saat struk dicetak.
 4. Menulis logika interaktif dengan JavaScript murni yang dibagi ke beberapa file sesuai fungsinya (`data.js`, `main.js`, `auth.js`, `catalog.js`, `booking.js`, `testimoni.js`, `riwayat.js`) dengan penyimpanan data di `localStorage` dan `sessionStorage`.
 5. Menguji seluruh fitur dari registrasi, login, filter studio, booking, hingga review, lalu mengelola kolaborasi kode lewat GitHub (`develop` dan `main`).
@@ -80,7 +80,7 @@ Sebagai mahasiswa Prodi Produksi Media, aktivitas seperti latihan band, bikin co
 - Pemutar audio preview studio berbasis Web Audio API (play/pause, pilih studio, equalizer animasi, dan pengatur volume, bisa berjalan offline).
 - Efek nada kalimba/marimba hangat setiap kali tombol ditekan, dilengkapi tombol mute/unmute (`🔊/🔇`) di navbar.
 - Rating bintang 1-5 interaktif beserta grafik distribusi ulasan.
-- Jam operasional real-time (WIB) dengan status Buka/Tutup, tombol ganti tema (Cerah / Mode Studio Gelap), dan animasi saat *scroll*.
+- Jam operasional real-time (WIB) di navbar dengan status Buka/Tutup (`10.00 – 23.00 WIB`), info bahwa booking online tetap dapat dilakukan 24 jam di luar jam operasional pada bagian bawah halaman, tombol ganti tema (Cerah / Mode Studio Gelap), dan animasi saat *scroll*.
 
 **Tools yang Digunakan:**
 - HTML5, CSS3, dan JavaScript murni (tanpa CMS dan tanpa framework backend).
@@ -124,7 +124,8 @@ UAS-TI-KEL4/
 │       ├── crew-valez.jpg
 │       ├── crew-shahla.jpg
 │       ├── crew-rayzan.jpg
-│       └── crew-rafif.jpg
+│       ├── crew-rafif.jpg
+│       └── crew-nabil.jpg
 └── README.md
 ```
 

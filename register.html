@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=23">
+  <link rel="stylesheet" href="assets/css/style.css?v=28">
 </head>
 <body>
   <header class="site-header">
@@ -31,6 +31,10 @@
       </nav>
 
       <div class="nav-actions">
+        <span class="live-pill" title="Jam operasional 10.00 - 23.00 WIB">
+          <span class="live-dot" id="liveStatusDot"></span>
+          <span id="liveClockText">Buka • 10:00</span>
+        </span>
         <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Ubah tema tampilan">☾</button>
         <div class="auth-nav-slot" id="authNavSlot"></div>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
@@ -40,67 +44,89 @@
   </header>
 
   <main class="auth-page-wrap">
-    <!-- KARTU FORMULIR PENDAFTARAN AKUN BARU -->
-    <section class="auth-card">
-      <h1>Daftar</h1>
-      <p class="auth-subtitle">Buat akun Musio Studio untuk booking lebih cepat</p>
-
-      <form id="registerForm" novalidate>
-        <div class="form-group">
-          <label for="regName">Nama Lengkap</label>
-          <input type="text" id="regName" class="canva-input" placeholder="Nama lengkap Anda..." required>
-          <div class="field-error" id="regNameError"></div>
+    <!-- KARTU SPLIT PENDAFTARAN AKUN BARU -->
+    <section class="auth-split-shell">
+      <div class="auth-visual-panel">
+        <img src="assets/images/studio-pop.jpg" alt="Interior POP Studio Musio Studio" class="auth-visual-img">
+        <div class="auth-visual-overlay"></div>
+        <div class="auth-visual-brand">
+          <img src="assets/images/logo.svg" alt="Logo Musio Studio">
+          <span>Musio Studio</span>
         </div>
-
-        <div class="form-group">
-          <label for="regUsername">Username</label>
-          <input type="text" id="regUsername" class="canva-input" placeholder="Contoh: raka_band" required>
-          <div class="field-error" id="regUsernameError"></div>
+        <div class="auth-visual-caption">
+          <span class="auth-visual-badge">POP &bull; RnB &bull; RockHard</span>
+          <h2>Satu akun untuk booking studio, cek kalender, dan simpan Order Receipt.</h2>
+          <p>Jam operasional 10.00 – 23.00 WIB. Booking online tetap dapat dilakukan 24 jam di luar jam operasional.</p>
         </div>
+      </div>
 
-        <div class="form-group">
-          <label for="regEmail">Alamat Email</label>
-          <input type="email" id="regEmail" class="canva-input" placeholder="nama@email.com" required>
-          <div class="field-error" id="regEmailError"></div>
-        </div>
+      <div class="auth-form-panel">
+        <p class="auth-eyebrow">Daftar gratis sekarang</p>
+        <h1>Gabung Musio Studio</h1>
 
-        <div class="form-group">
-          <label for="regWhatsapp">No. WhatsApp</label>
-          <input type="tel" id="regWhatsapp" class="canva-input" placeholder="081234567890" required>
-          <div class="field-error" id="regWhatsappError"></div>
-        </div>
-
-        <div class="form-group">
-          <label for="regPassword">Password</label>
-          <div class="password-wrap">
-            <input type="password" id="regPassword" class="canva-input" placeholder="Minimal 6 karakter..." required style="padding-right:90px;">
-            <button type="button" class="toggle-pass-btn" data-target="regPassword">Lihat</button>
-          </div>
-          <div class="strength-meter"><span id="strengthBar"></span></div>
-          <div id="strengthLabel" style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;"></div>
-          <div class="field-error" id="regPasswordError"></div>
-        </div>
-
-        <button type="submit" class="btn btn-cta" style="width:100%; padding:14px; font-size:1rem; margin-top:6px;">
-          Daftar Akun →
+        <button type="button" class="btn btn-google google-demo-btn">
+          <span style="font-weight:900; background:#fff; color:#4285F4; width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.78rem;">G</span>
+          Daftar dengan Google
         </button>
-      </form>
 
-      <div class="auth-divider">Atau</div>
+        <div class="auth-divider">Atau</div>
 
-      <button type="button" class="btn btn-google google-demo-btn">
-        <span style="font-weight:900; background:#fff; color:#4285F4; width:22px; height:22px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.85rem;">G</span>
-        Lanjutkan dengan Google
-      </button>
+        <form id="registerForm" novalidate>
+          <div class="auth-grid-2">
+            <div class="form-group">
+              <label for="regName">Nama Lengkap</label>
+              <input type="text" id="regName" class="canva-input" placeholder="Nama lengkap Anda..." required>
+              <div class="field-error" id="regNameError"></div>
+            </div>
 
-      <p class="auth-footer-link">
-        Sudah punya akun? <a href="login.html">Masuk di sini</a>
-      </p>
+            <div class="form-group">
+              <label for="regUsername">Username</label>
+              <input type="text" id="regUsername" class="canva-input" placeholder="Contoh: raka_band" required>
+              <div class="field-error" id="regUsernameError"></div>
+            </div>
+          </div>
+
+          <div class="auth-grid-2">
+            <div class="form-group">
+              <label for="regEmail">Alamat Email</label>
+              <input type="email" id="regEmail" class="canva-input" placeholder="nama@email.com" required>
+              <div class="field-error" id="regEmailError"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="regWhatsapp">No. WhatsApp</label>
+              <input type="tel" id="regWhatsapp" class="canva-input" placeholder="081234567890" required>
+              <div class="field-error" id="regWhatsappError"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="regPassword" class="canva-input" placeholder="Minimal 6 karakter..." required style="padding-right:86px;">
+              <button type="button" class="toggle-pass-btn" data-target="regPassword">Lihat</button>
+            </div>
+            <div class="strength-meter"><span id="strengthBar"></span></div>
+            <div id="strengthLabel" style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;"></div>
+            <div class="field-error" id="regPasswordError"></div>
+          </div>
+
+          <button type="submit" class="btn auth-submit-white">Daftar Akun &rsaquo;</button>
+        </form>
+
+        <p class="auth-footer-link">
+          Sudah punya akun? <a href="login.html">Masuk di sini</a>
+        </p>
+
+        <p class="auth-legal-note">
+          Operasional studio <strong>10.00 – 23.00 WIB</strong> &bull; Booking online tersedia <strong>24 jam</strong> di luar jam operasional.
+        </p>
+      </div>
     </section>
   </main>
 
   <script src="assets/js/data.js?v=9"></script>
-  <script src="assets/js/main.js?v=9"></script>
+  <script src="assets/js/main.js?v=17"></script>
   <script src="assets/js/auth.js?v=9"></script>
 </body>
 </html>

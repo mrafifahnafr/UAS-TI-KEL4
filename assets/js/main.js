@@ -119,6 +119,17 @@ function triggerHeroNoteBounce() {
   widget.classList.add("note-playing");
 }
 
+const NAV_ICON_SVG = {
+  soundOn:
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>',
+  soundOff:
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>',
+  moon:
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
+  sun:
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>'
+};
+
 function initSoundEffects() {
   // Inject Sound On/Off toggle button right next to Theme Toggle in navbar
   const themeBtn = document.getElementById("themeToggleBtn");
@@ -130,7 +141,7 @@ function initSoundEffects() {
     sfxBtn.setAttribute("aria-label", "Aktifkan atau matikan nada tombol");
     const syncSfxIcon = () => {
       const on = MusioSFX.isEnabled();
-      sfxBtn.textContent = on ? "🔊" : "🔇";
+      sfxBtn.innerHTML = on ? NAV_ICON_SVG.soundOn : NAV_ICON_SVG.soundOff;
       sfxBtn.title = on ? "Nada Aktif (klik untuk matikan)" : "Nada Mati (klik untuk aktifkan)";
     };
     syncSfxIcon();
@@ -223,7 +234,7 @@ function initThemeToggle() {
   if (!btn) return;
   const syncIcon = () => {
     const isDark = document.body.classList.contains("dark-studio");
-    btn.textContent = isDark ? "☀" : "☾";
+    btn.innerHTML = isDark ? NAV_ICON_SVG.sun : NAV_ICON_SVG.moon;
     btn.title = isDark ? "Kembali ke Tema Gradien Cerah" : "Aktifkan Mode Studio Gelap";
   };
   syncIcon();
