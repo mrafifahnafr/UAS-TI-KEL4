@@ -186,7 +186,7 @@ const MUSIO_DATA = {
   ],
 
   crew: [
-    { id: "2606891011", initials: "MR", name: "Muhammad Rafif Ahnaf Rabani", role: "Git Manager & Developer" },
+    { id: "2606891011", initials: "MR", photo: "assets/images/crew-rafif.jpg", name: "Muhammad Rafif Ahnaf Rabani", role: "Git Manager & Developer" },
     { id: "2606865392", initials: "NF", name: "Nabil Fakhri Dumayana", role: "Alur Fitur & Pembuatan PPT" },
     { id: "2606867416", initials: "VA", photo: "assets/images/crew-valez.jpg", name: "Valezka Alifia Zara", role: "UI/UX Designer" },
     { id: "2606891535", initials: "RA", photo: "assets/images/crew-rayzan.jpg", name: "Rayzan Alzena Sakhi", role: "Alur Fitur & Pembuatan PPT" },

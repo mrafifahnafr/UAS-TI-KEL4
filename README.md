@@ -123,7 +123,8 @@ UAS-TI-KEL4/
 │       ├── crew-faiq.jpg
 │       ├── crew-valez.jpg
 │       ├── crew-shahla.jpg
-│       └── crew-rayzan.jpg
+│       ├── crew-rayzan.jpg
+│       └── crew-rafif.jpg
 └── README.md
 ```
 
