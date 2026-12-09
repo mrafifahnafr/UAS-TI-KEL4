@@ -122,7 +122,8 @@ UAS-TI-KEL4/
 │       ├── studio-guitar.jpg
 │       ├── crew-faiq.jpg
 │       ├── crew-valez.jpg
-│       └── crew-shahla.jpg
+│       ├── crew-shahla.jpg
+│       └── crew-rayzan.jpg
 └── README.md
 ```
 
