@@ -13,9 +13,9 @@
 | No | Nama Lengkap | NPM | Peran |
 | :-: | :--- | :-: | :--- |
 | 1 | Muhammad Rafif Ahnaf Rabani | 2606891011 | Git & Dev |
-| 2 | Nabil Fakhri Dumayana | 2606865392 | Alur Fitur & Pembuatan PPT |
+| 2 | Nabil Fakhri Dumayana | 2606865392 | Alur Fitur & Alur Presentasi |
 | 3 | Valezka Alifia Zara | 2606867416 | UI/UX Designer |
-| 4 | Rayzan Alzena Sakhi | 2606891535 | Alur Fitur & Pembuatan PPT |
+| 4 | Rayzan Alzena Sakhi | 2606891535 | Alur Fitur & Alur Presentasi |
 | 5 | Muhammad Faiq Hardani | 2606865114 | Lead Dev & Git |
 | 6 | Shahla Nadine Alamudi | 2606891762 | UI/UX Designer |
 
