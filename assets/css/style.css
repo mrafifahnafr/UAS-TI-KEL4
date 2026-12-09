@@ -72,7 +72,6 @@ body.dark-studio {
 html {
   scroll-behavior: smooth;
   background-color: #541450;
-  overscroll-behavior-y: auto;
 }
 
 body {
@@ -83,9 +82,6 @@ body {
   background-attachment: fixed;
   min-height: 100vh;
   line-height: 1.65;
-  overflow-x: clip;
-  max-width: 100%;
-  overscroll-behavior-y: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -105,10 +101,6 @@ body::before {
 ::selection {
   background: rgba(200, 145, 22, 0.55);
   color: #ffffff;
-}
-
-main {
-  overflow-x: clip;
 }
 
 a {
