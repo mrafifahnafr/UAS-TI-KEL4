@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a0820">
+  <title>Presentasi UAS — Musio Studio (Kelompok 4)</title>
+  <link rel="icon" href="../assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-dark: #541450;
+      --purple-vivid: #731386;
+      --gold: #c89116;
+      --gold-soft: #bfa372;
+      --gold-light: #fde3a7;
+      --magenta: #a20cbc;
+      --blue: #0e3ebb;
+      --ink: #12081a;
+      --text: #f6f1fa;
+      --muted: rgba(246, 241, 250, 0.72);
+      --line: rgba(255, 255, 255, 0.14);
+      --card: rgba(255, 255, 255, 0.06);
+      --grad-cta: linear-gradient(92deg, #d624c8 0%, #bd38ad 34%, #de7423 76%, #e8911e 100%);
+      --font-display: 'Oswald', 'Impact', sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    aside.notes { display: none; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #12081a;
+      color: var(--text);
+      font-family: var(--font-body);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- LATAR BELAKANG ---------- */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 12%, rgba(162, 12, 188, 0.38), transparent 42%),
+        radial-gradient(circle at 92% 18%, rgba(232, 174, 52, 0.26), transparent 44%),
+        radial-gradient(circle at 50% 110%, rgba(115, 19, 134, 0.55), transparent 55%),
+        linear-gradient(135deg, #1a0820 0%, #2a0b31 45%, #3a1a14 100%);
+    }
+
+    .backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ---------- PANGGUNG 16:9 ---------- */
+    .deck {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1600px;
+      height: 900px;
+      transform-origin: center center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 70px 90px 84px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(60px) scale(0.985);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(.2,.8,.2,1), visibility 0.55s;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .slide.past {
+      transform: translateX(-60px) scale(0.985);
+    }
+
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 26px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .kicker .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(253, 227, 167, 0.45);
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+
+    .speaker-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px 7px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .speaker-chip img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .speaker-chip img + img { margin-left: -16px; }
+
+    .speaker-chip b { color: #fff; font-weight: 700; }
+
+    h1.title, h2.title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.02;
+      color: #f2eef6;
+    }
+
+    h2.title { font-size: 64px; margin-bottom: 10px; }
+
+    .lead {
+      font-size: 23px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 1100px;
+    }
+
+    .gold { color: var(--gold-light); }
+
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 44px rgba(8, 2, 12, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* ---------- FRAGMENT (MUNCUL BERTAHAP) ---------- */
+    .frag {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .frag.shown {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ---------- SLIDE 1: COVER ---------- */
+    .cover {
+      justify-content: center;
+      align-items: flex-start;
+      overflow: hidden;
+    }
+
+    .staff-lines {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .staff-lines span {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #fff 20%, #fff 80%, transparent);
+    }
+
+    .cover-photo {
+      position: absolute;
+      right: 70px;
+      top: 50%;
+      width: 560px;
+      height: 680px;
+      transform: translateY(-50%);
+      border-radius: 280px;
+      overflow: hidden;
+      border: 3px solid rgba(253, 227, 167, 0.5);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+      animation: floaty 7s ease-in-out infinite;
+    }
+
+    .cover-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.1);
+    }
+
+    .cover-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(26, 8, 32, 0.7));
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(-50%); }
+      50% { transform: translateY(calc(-50% - 14px)); }
+    }
+
+    .cover-logo {
+      width: 110px;
+      height: 110px;
+      margin-bottom: 26px;
+      animation: spinIn 1.2s cubic-bezier(.2,.8,.2,1);
+    }
+
+    @keyframes spinIn {
+      from { transform: rotate(-120deg) scale(0.4); opacity: 0; }
+      to { transform: none; opacity: 1; }
+    }
+
+    .cover h1.title {
+      font-size: 138px;
+      line-height: 0.92;
+      background: linear-gradient(95deg, #ffffff 0%, #f3dcff 45%, #fde3a7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .cover .subtitle {
+      font-size: 30px;
+      font-weight: 600;
+      margin: 18px 0 34px;
+      max-width: 760px;
+      line-height: 1.35;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px 22px;
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .meta-grid dt {
+      font-weight: 700;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      padding-top: 4px;
+    }
+
+    .start-hint {
+      position: absolute;
+      left: 90px;
+      bottom: 78px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    kbd {
+      display: inline-block;
+      min-width: 28px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-bottom-width: 3px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      text-align: center;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* ---------- SLIDE 2: TIM ---------- */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 14px;
+      flex: 1;
+    }
+
+    .member {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 20px 24px;
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .member:hover, .member.focus {
+      transform: translateY(-6px);
+      border-color: rgba(253, 227, 167, 0.6);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .member img {
+      width: 128px;
+      height: 150px;
+      border-radius: 18px;
+      object-fit: cover;
+      object-position: top;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .member h3 {
+      font-size: 23px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .member .npm {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .member .role {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(162, 12, 188, 0.25);
+      border: 1px solid rgba(232, 121, 249, 0.35);
+      line-height: 1.35;
+    }
+
+    /* ---------- SLIDE 3: LATAR BELAKANG ---------- */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .phone-mock {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: rgba(10, 18, 14, 0.55);
+    }
+
+    .phone-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .phone-head .ava {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #25d366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #08351a;
+    }
+
+    .phone-head small {
+      display: block;
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .bubble {
+      max-width: 78%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .bubble.me {
+      align-self: flex-end;
+      background: #005c4b;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble.them {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.1);
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble time {
+      display: block;
+      text-align: right;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.55);
+      margin-top: 4px;
+    }
+
+    .wait-tag {
+      align-self: center;
+      font-size: 14px;
+      color: #ffb4b4;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .point-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .point-list li {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 20px 24px;
+      font-size: 21px;
+      line-height: 1.5;
+    }
+
+    .point-list .ico {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--grad-cta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .point-list li.idea {
+      border-color: rgba(253, 227, 167, 0.55);
+      background: linear-gradient(120deg, rgba(200, 145, 22, 0.22), rgba(162, 12, 188, 0.18));
+    }
+
+    /* ---------- SLIDE 4: TUJUAN ---------- */
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      flex: 1;
+      margin-top: 8px;
+    }
+
+    .goal {
+      padding: 28px 30px;
+      display: flex;
+      gap: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .goal .big-num {
+      font-family: var(--font-display);
+      font-size: 84px;
+      line-height: 0.9;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(253, 227, 167, 0.6);
+      flex-shrink: 0;
+    }
+
+    .goal h3 {
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .goal p {
+      font-size: 19px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .scope-note {
+      margin-top: 20px;
+      font-size: 18px;
+      color: var(--muted);
+      padding: 14px 22px;
+      border-left: 4px solid var(--gold);
+      background: rgba(200, 145, 22, 0.08);
+      border-radius: 0 14px 14px 0;
+    }
+
+    /* ---------- SLIDE 5: ALUR ---------- */
+    .flow {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .flow::before {
+      content: "";
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 54px;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(214, 36, 200, 0.6), rgba(232, 145, 30, 0.6));
+      border-radius: 2px;
+    }
+
+    .flow-step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+    }
+
+    .flow-dot {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: #241029;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      margin-bottom: 16px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .flow-step.current .flow-dot {
+      transform: scale(1.1);
+      border-color: var(--gold-light);
+      background: linear-gradient(135deg, #731386, #9b5a1a);
+      box-shadow: 0 0 0 8px rgba(253, 227, 167, 0.12), 0 16px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    .flow-step .step-no {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .flow-step .step-name {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .flow-detail {
+      margin-top: 36px;
+      padding: 30px 36px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 36px;
+      align-items: center;
+      min-height: 250px;
+    }
+
+    .flow-detail img {
+      width: 300px;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
+
+    .flow-detail h3 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .flow-detail p {
+      font-size: 21px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .flow-detail .page-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--line);
+      padding: 4px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* ---------- SLIDE 6: FITUR ---------- */
+    .feature-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      flex: 1;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feature {
+      display: flex;
+      gap: 18px;
+      padding: 16px 22px;
+      align-items: flex-start;
+    }
+
+    .feature .ico {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .feature h3 { font-size: 21px; margin-bottom: 4px; }
+
+    .feature p {
+      font-size: 16.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .playground {
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .playground h3 {
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .seg button, .chip-btn {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .seg button.on {
+      background: var(--grad-cta);
+      border-color: transparent;
+    }
+
+    .calc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 17px;
+    }
+
+    .calc-row input[type="range"] {
+      flex: 1;
+      accent-color: #d624c8;
+    }
+
+    .calc-row select {
+      flex: 1;
+      max-width: 270px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #1f0f25;
+      color: #fff;
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    .receipt-mini {
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: #fffdf8;
+      color: #1f1424;
+      border: 2px dashed #9b7025;
+      font-size: 16px;
+    }
+
+    .receipt-mini div {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+
+    .receipt-mini .total {
+      border-top: 1px dashed #cbb89d;
+      margin-top: 6px;
+      padding-top: 8px;
+      font-weight: 800;
+      font-size: 22px;
+      color: #541450;
+    }
+
+    .kalimba {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .kalimba button {
+      height: 64px;
+      border-radius: 12px 12px 22px 22px;
+      border: 1px solid rgba(253, 227, 167, 0.4);
+      background: linear-gradient(180deg, #e9d7a8, #b88c3d);
+      color: #3a2208;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .kalimba button:active, .kalimba button.hit { transform: translateY(4px) scale(0.97); }
+
+    .live-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--line);
+    }
+
+    .live-mini i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .live-mini.closed i { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+
+    /* ---------- SLIDE 7: DEMO ---------- */
+    .demo-layout {
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 28px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .checklist {
+      padding: 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .checklist h3 {
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .check-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 7px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15.5px;
+      line-height: 1.42;
+      transition: background 0.2s ease;
+      user-select: none;
+    }
+
+    .check-item:hover { background: rgba(255, 255, 255, 0.06); }
+
+    .check-item .box {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: transparent;
+      margin-top: 1px;
+    }
+
+    .check-item.done .box {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #06260f;
+    }
+
+    .check-item.done span:last-child {
+      color: rgba(255, 255, 255, 0.45);
+      text-decoration: line-through;
+    }
+
+    .demo-acc {
+      margin-top: auto;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(200, 145, 22, 0.12);
+      border: 1px solid rgba(253, 227, 167, 0.35);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .demo-acc code {
+      font-family: var(--font-mono);
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .browser {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .dots { display: flex; gap: 7px; }
+    .dots i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+    .dots i:nth-child(2) { background: #febc2e; }
+    .dots i:nth-child(3) { background: #28c840; }
+
+    .url {
+      flex: 1;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .browser-bar a {
+      color: var(--gold-light);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .page-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .page-tabs button {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .page-tabs button.on {
+      background: #fff;
+      color: #240928;
+      border-color: #fff;
+    }
+
+    .frame-wrap {
+      position: relative;
+      flex: 1;
+      background: #1a0820;
+    }
+
+    .frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #541450;
+    }
+
+    .frame-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 18px;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .frame-placeholder button, .btn-pill {
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      background: #fff;
+      color: #240928;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    /* ---------- SLIDE 8: STRUKTUR KODE ---------- */
+    .code-layout {
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 28px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .tree {
+      padding: 22px 24px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 1.58;
+      white-space: pre;
+      color: var(--muted);
+      overflow: hidden;
+    }
+
+    .tree b { color: #fff; font-weight: 600; }
+    .tree .h { color: #f9a8d4; }
+    .tree .c { color: #93c5fd; }
+    .tree .j { color: var(--gold-light); }
+    .tree .hl {
+      background: rgba(253, 227, 167, 0.14);
+      border-radius: 6px;
+      color: #fff;
+    }
+
+    .code-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .code-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .code-tabs button {
+      padding: 9px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .code-tabs button.on {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--line);
+      color: #fff;
+    }
+
+    .code-pane {
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 20px 24px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .code-pane.on { display: grid; grid-template-rows: auto 1fr; }
+
+    .code-pane p {
+      font-size: 18.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .code-pane p strong { color: #fff; }
+
+    pre.code {
+      font-family: var(--font-mono);
+      font-size: 15.5px;
+      line-height: 1.6;
+      background: #0d0612;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 22px;
+      overflow: hidden;
+      color: #e9e3f0;
+    }
+
+    pre.code .k { color: #f472b6; }
+    pre.code .s { color: #86efac; }
+    pre.code .f { color: #93c5fd; }
+    pre.code .c { color: #8b7a99; font-style: italic; }
+    pre.code .t { color: #fbbf24; }
+
+    /* ---------- SLIDE 9: TANTANGAN ---------- */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      flex: 1;
+      margin-top: 6px;
+    }
+
+    .flip {
+      perspective: 1400px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      transition: transform 0.7s cubic-bezier(.2,.8,.2,1);
+      transform-style: preserve-3d;
+    }
+
+    .flip.flipped .flip-inner { transform: rotateY(180deg); }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      padding: 26px 30px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .face.back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.14), rgba(200, 145, 22, 0.14));
+      border-color: rgba(134, 239, 172, 0.4);
+    }
+
+    .face .tag {
+      align-self: flex-start;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .face.back .tag {
+      background: rgba(34, 197, 94, 0.16);
+      color: #bbf7d0;
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+
+    .face h3 { font-size: 26px; line-height: 1.3; }
+
+    .face p {
+      font-size: 18.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .face .hint {
+      margin-top: auto;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* ---------- SLIDE 10: PENUTUP ---------- */
+    .closing {
+      justify-content: center;
+    }
+
+    .closing-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .closing h2.title {
+      font-size: 130px;
+      line-height: 0.95;
+      background: linear-gradient(95deg, #ffffff 0%, #f3dcff 45%, #fde3a7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .takeaways {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 26px 0 30px;
+    }
+
+    .takeaways div {
+      display: flex;
+      gap: 14px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .takeaways div::before {
+      content: "♪";
+      color: var(--gold-light);
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .link-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 18px;
+    }
+
+    .link-row a {
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.35);
+      align-self: flex-start;
+    }
+
+    .link-row span {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+      margin-right: 10px;
+    }
+
+    .qr-card {
+      padding: 26px;
+      text-align: center;
+    }
+
+    .qr-card .qr {
+      width: 300px;
+      height: 300px;
+      margin: 0 auto 16px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #541450;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .qr-card .qr img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .qr-card p {
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .qa-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--grad-cta);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.06em;
+    }
+
+    /* ---------- KONTROL PRESENTER ---------- */
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: var(--grad-cta);
+      width: 0;
+      transition: width 0.45s ease;
+      z-index: 50;
+    }
+
+    .controls {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(18, 8, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      z-index: 60;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      font-size: 13px;
+    }
+
+    .controls.idle {
+      opacity: 0;
+      transform: translateX(-50%) translateY(16px);
+      pointer-events: none;
+    }
+
+    .controls button {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #f4f1f8;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .controls button:hover { background: rgba(255, 255, 255, 0.12); }
+    .controls button.on { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.25); }
+
+    .controls svg { width: 17px; height: 17px; }
+
+    .controls .counter {
+      min-width: 84px;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #fff;
+    }
+
+    .controls .timer {
+      font-family: var(--font-mono);
+      padding: 0 10px;
+      color: var(--gold-light);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .controls .timer.over { color: #fca5a5; }
+
+    .notes-panel {
+      position: fixed;
+      right: 16px;
+      top: 16px;
+      width: min(420px, 92vw);
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(18, 8, 26, 0.92);
+      border: 1px solid rgba(253, 227, 167, 0.3);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+      z-index: 70;
+      display: none;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .notes-panel.open { display: block; }
+
+    .notes-panel h4 {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .notes-panel .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .notes-panel ul { padding-left: 18px; }
+    .notes-panel li { margin-bottom: 6px; }
+
+    .overview {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 4, 14, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 80;
+      display: none;
+      padding: 50px 6vw;
+      overflow-y: auto;
+    }
+
+    .overview.open { display: block; }
+
+    .overview h3 {
+      font-family: var(--font-display);
+      font-size: 34px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .ov-card {
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(135deg, rgba(115, 19, 134, 0.5), rgba(155, 112, 37, 0.35));
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      color: #fff;
+      text-align: left;
+      font-family: inherit;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ov-card:hover { transform: translateY(-4px); border-color: var(--gold-light); }
+    .ov-card.current { border: 2px solid var(--gold-light); }
+    .ov-card b { font-family: var(--font-display); font-size: 34px; color: var(--gold-light); }
+    .ov-card span { font-size: 15px; font-weight: 700; line-height: 1.3; }
+    .ov-card small { font-size: 12px; color: var(--muted); }
+
+    .help {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(460px, 92vw);
+      padding: 24px 26px;
+      border-radius: 20px;
+      background: rgba(18, 8, 26, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      z-index: 90;
+      display: none;
+      font-size: 15px;
+    }
+
+    .help.open { display: block; }
+    .help h4 { font-size: 18px; margin-bottom: 14px; }
+    .help div { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="backdrop"></div>
+  <div class="progress" id="progress"></div>
+
+  <main class="deck" id="deck">
+
+    <!-- ============ SLIDE 1: COVER ============ -->
+    <section class="slide cover" data-title="Halaman Judul" data-time="1" data-speaker="nabil">
+      <div class="staff-lines"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="cover-photo"><img src="../assets/images/studio-pop.jpg" alt="Interior POP Studio"></div>
+
+      <img src="../assets/images/logo.svg" alt="Logo Musio Studio" class="cover-logo">
+      <div class="kicker" style="margin-bottom:14px;">Presentasi UAS &bull; Kelompok 4</div>
+      <h1 class="title">Musio<br>Studio</h1>
+      <p class="subtitle">Website pemesanan studio musik dan sesi rekaman secara mandiri</p>
+      <dl class="meta-grid">
+        <dt>Tema</dt><dd>Tema 6 &bull; Booking Studio</dd>
+        <dt>Mata Kuliah</dt><dd>Teknologi Informasi dan Dasar-dasar Pemrograman</dd>
+        <dt>Dosen</dt><dd>Anna Setiyani, S.T., M.M.S.I.</dd>
+        <dt>Prodi</dt><dd>Produksi Media, Sekolah Vokasi Universitas Indonesia</dd>
+      </dl>
+      <div class="start-hint"><kbd>→</kbd> atau <kbd>Spasi</kbd> untuk lanjut &bull; <kbd>N</kbd> catatan pembicara &bull; <kbd>?</kbd> bantuan</div>
+
+      <aside class="notes">
+        <li>Salam pembuka, perkenalkan diri sebagai perwakilan Kelompok 4.</li>
+        <li>Sebutkan judul project: Musio Studio, website booking studio musik dan rekaman.</li>
+        <li>Sebutkan mata kuliah dan nama dosen pengampu.</li>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 2: TIM ============ -->
+    <section class="slide" data-title="Anggota Kelompok" data-time="1" data-speaker="nabil">
+      <div class="slide-top">
+        <div class="kicker"><span class="num">02</span> Dibalik Layar</div>
+        <div class="speaker-slot"></div>
+      </div>
+      <h2 class="title">Anggota Kelompok 4</h2>
+      <p class="lead">Arahkan kursor ke kartu untuk menyorot anggota yang sedang dibahas.</p>
+
+      <div class="team-grid">
+        <div class="member glass frag">
+          <img src="../assets/images/crew-faiq.jpg" alt="Muhammad Faiq Hardani">
+          <div><h3>Muhammad Faiq Hardani</h3><div class="npm">2606865114</div><span class="role">Lead Developer dan Git</span></div>
+        </div>
+        <div class="member glass frag">
+          <img src="../assets/images/crew-rafif.jpg" alt="Muhammad Rafif Ahnaf Rabani">
+          <div><h3>Muhammad Rafif Ahnaf Rabani</h3><div class="npm">2606891011</div><span class="role">Git Manager dan Developer</span></div>
+        </div>
+        <div class="member glass frag">
+          <img src="../assets/images/crew-valez.jpg" alt="Valezka Alifia Zara">
+          <div><h3>Valezka Alifia Zara</h3><div class="npm">2606867416</div><span class="role">UI dan UX Designer</span></div>
+        </div>
+        <div class="member glass frag">
+          <img src="../assets/images/crew-shahla.jpg" alt="Shahla Nadine Alamudi">
+          <div><h3>Shahla Nadine Alamudi</h3><div class="npm">2606891762</div><span class="role">UI dan UX Designer</span></div>
+        </div>
+        <div class="member glass frag">
+          <img src="../assets/images/crew-nabil.jpg" alt="Nabil Fakhri Dumayana">
+          <div><h3>Nabil Fakhri Dumayana</h3><div class="npm">2606865392</div><span class="role">Alur Fitur &amp; Alur Presentasi</span></div>
+        </div>
+        <div class="member glass frag">
+          <img src="../assets/images/crew-rayzan.jpg" alt="Rayzan Alzena Sakhi">
+          <div><h3>Rayzan Alzena Sakhi</h3><div class="npm">2606891535</div><span class="role">Alur Fitur &amp; Alur Presentasi</span></div>
+        </div>
+      </div>
+
+      <aside class="notes">
+        <li>Tekan lanjut untuk memunculkan kartu anggota satu per satu.</li>
+        <li>Faiq dan Rafif fokus di kode dan pengelolaan GitHub.</li>
+        <li>Valezka dan Shahla merancang tampilan, palet warna, dan aset.</li>
+        <li>Nabil dan Rayzan menyusun alur fitur dan materi presentasi.</li>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 3: LATAR BELAKANG ============ -->
+    <section class="slide" data-title="Latar Belakang dan Ide" data-time="2" data-speaker="nabil">
+      <div class="slide-top">
+        <div class="kicker"><span class="num">03</span> Latar Belakang</div>
+        <div class="speaker-slot"></div>
+      </div>
+      <h2 class="title">Kenapa Musio Studio?</h2>
+      <p class="lead" style="margin-bottom:26px;">Booking studio musik di banyak tempat masih lewat chat. Kira-kira begini rasanya:</p>
+
+      <div class="two-col">
+        <div class="phone-mock glass">
+          <div class="phone-head"><div class="ava">S</div><div>Admin Studio Musik<small>terakhir dilihat 2 jam lalu</small></div></div>
+          <div class="bubble me frag">Kak, studio besok jam 7 malam kosong nggak?<time>13.02</time></div>
+          <div class="wait-tag frag">⏳ menunggu balasan 1 jam 40 menit</div>
+          <div class="bubble them frag">Jam 7 sudah ada yang booking kak, adanya jam 9.<time>14.42</time></div>
+          <div class="bubble me frag">Oh, kalau per sif berapa ya kak? Ada promo?<time>14.43</time></div>
+          <div class="wait-tag frag">⏳ belum dibalas lagi...</div>
+        </div>
+
+        <ul class="point-list">
+          <li class="glass frag"><span class="ico">🎸</span><span>Sebagai mahasiswa Produksi Media, latihan band, bikin cover lagu, dan rekaman vokal sudah jadi kegiatan sehari-hari kami.</span></li>
+          <li class="glass frag"><span class="ico">💬</span><span>Penyewa harus menunggu balasan admin hanya untuk tahu jam kosong dan rincian harga.</span></li>
+          <li class="glass idea frag"><span class="ico">💡</span><span><strong class="gold">Idenya:</strong> website booking yang menampilkan jadwal secara langsung, tampilannya bernuansa musik, dan langsung memberi bukti pesanan.</span></li>
+        </ul>
+      </div>
+
+      <aside class="notes">
+        <li>Ceritakan simulasi chat di kiri: tanya jadwal, nunggu lama, dapat jam lain.</li>
+        <li>Hubungkan dengan pengalaman kami sendiri sebagai mahasiswa Produksi Media.</li>
+        <li>Tutup dengan ide utama: semua info jadwal dan harga bisa dicek sendiri.</li>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 4: TUJUAN ============ -->
+    <section class="slide" data-title="Tujuan dan Solusi" data-time="2" data-speaker="rayzan">
+      <div class="slide-top">
+        <div class="kicker"><span class="num">04</span> Tujuan dan Solusi</div>
+        <div class="speaker-slot"></div>
+      </div>
+      <h2 class="title">Masalah yang Kami Selesaikan</h2>
+
+      <div class="goal-grid">
+        <div class="goal glass frag">
+          <div class="big-num">01</div>
+          <div><h3>Cek jadwal lebih jelas</h3><p>Kalender bulanan dan slot jam otomatis menandai jam yang sudah dipesan, jadi jadwal tidak bentrok.</p></div>
+        </div>
+        <div class="goal glass frag">
+          <div class="big-num">02</div>
+          <div><h3>Pilihan paket transparan</h3><p>Sewa per Sif 3 jam, Sewa per Jam bebas pilih, atau Recording per Sif 6 jam, dengan total harga yang dihitung otomatis.</p></div>
+        </div>
+        <div class="goal glass frag">
+          <div class="big-num">03</div>
+          <div><h3>Bukti pesanan instan</h3><p>Setelah bayar, Order Receipt langsung muncul dan bisa dicetak ke PDF atau dikirim ke WhatsApp admin.</p></div>
+        </div>
+        <div class="goal glass frag">
+          <div class="big-num">04</div>
+          <div><h3>Gambaran ruangan lengkap</h3><p>Foto studio, daftar alat, ulasan penyewa lain, sampai contoh karakter suara tiap ruangan bisa dicek sebelum pesan.</p></div>
+        </div>
+      </div>
+
+      <div class="scope-note frag"><strong class="gold">Ruang lingkup:</strong> website difokuskan untuk sisi pelanggan. Konfirmasi ke admin diteruskan lewat tombol WhatsApp di Order Receipt. Jam operasional studio 10.00 sampai 23.00 WIB, tapi booking online tetap bisa 24 jam.</div>
+
+      <aside class="notes">
+        <li>Jelaskan empat solusi satu per satu sesuai urutan kartu.</li>
+        <li>Tegaskan ruang lingkup: fokus di sisi pelanggan, admin dihubungi lewat WhatsApp.</li>
+        <li>Sebutkan bahwa booking online tetap bisa di luar jam operasional.</li>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 5: ALUR ============ -->
+    <section class="slide" data-title="Alur Penggunaan" data-time="1.5" data-speaker="rayzan" data-flow>
+      <div class="slide-top">
+        <div class="kicker"><span class="num">05</span> Alur Penggunaan</div>
+        <div class="speaker-slot"></div>
+      </div>
+      <h2 class="title">Langkah Pemesanan</h2>
+      <p class="lead">Klik tiap langkah untuk melihat penjelasannya.</p>
+
+      <div class="flow">
+        <button class="flow-step frag" data-img="studio-pop.jpg" data-page="index.html" data-head="Buka Beranda" data-text="Pengunjung melihat profil Musio Studio, mendengar audio preview karakter tiap ruangan, membaca F.A.Q, dan berkenalan dengan tim."><div class="flow-dot">🏠</div><div class="step-no">LANGKAH 1</div><div class="step-name">Buka Beranda</div></button>
+        <button class="flow-step frag" data-img="studio-mic.jpg" data-page="register.html  login.html" data-head="Daftar atau Masuk" data-text="Pelanggan membuat akun atau login dulu. Tanpa login, halaman Booking dan Riwayat tidak bisa dibuka dan akan diarahkan ke halaman Masuk."><div class="flow-dot">🔐</div><div class="step-no">LANGKAH 2</div><div class="step-name">Daftar atau Masuk</div></button>
+        <button class="flow-step frag" data-img="studio-rockhard.jpg" data-page="sewa.html" data-head="Pilih Studio" data-text="Membandingkan POP Studio, RnB Studio, dan RockHard Studio lewat fitur pencarian, filter genre, serta pengurutan harga dan rating."><div class="flow-dot">🎛️</div><div class="step-no">LANGKAH 3</div><div class="step-name">Pilih Studio</div></button>
+        <button class="flow-step frag" data-img="studio-rnb.jpg" data-page="studio-detail.html" data-head="Cek Detail Studio" data-text="Memperbesar foto ruangan dengan lightbox, melihat fasilitas dan jam operasional, mendengar preview akustik, lalu membaca ulasan."><div class="flow-dot">🔍</div><div class="step-no">LANGKAH 4</div><div class="step-name">Cek Detail</div></button>
+        <button class="flow-step frag" data-img="studio-recording.jpg" data-page="booking.html" data-head="Isi Form Booking dan Bayar" data-text="Memilih jenis layanan, tanggal di kalender, jam atau sif yang masih hijau, memasukkan kode promo, lalu memilih metode pembayaran."><div class="flow-dot">📅</div><div class="step-no">LANGKAH 5</div><div class="step-name">Booking dan Bayar</div></button>
+        <button class="flow-step frag" data-img="studio-guitar.jpg" data-page="riwayat.html  testimoni.html" data-head="Order Receipt dan Ulasan" data-text="Order Receipt langsung terbit, bisa dicetak atau dikirim ke WhatsApp admin. Pesanan tersimpan di Riwayat, lalu pelanggan bisa memberi rating bintang di Testimoni."><div class="flow-dot">🧾</div><div class="step-no">LANGKAH 6</div><div class="step-name">Receipt dan Ulasan</div></button>
+      </div>
+
+      <div class="flow-detail glass">
+        <img id="flowImg" src="../assets/images/studio-pop.jpg" alt="Ilustrasi langkah">
+        <div>
+          <div class="page-tag" id="flowPage">index.html</div>
+          <h3 id="flowHead">Buka Beranda</h3>
+          <p id="flowText">Tekan lanjut atau klik ikon langkah di atas untuk mulai menelusuri alur.</p>
+        </div>
+      </div>
+
+      <aside class="notes">
+        <li>Setiap tekan lanjut akan menyalakan langkah berikutnya.</li>
+        <li>Tekankan langkah 2: booking dan riwayat wajib login.</li>
+        <li>Langkah 5 dan 6 nanti ditunjukkan langsung saat demo.</li>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 6: FITUR ============ -->
+    <section class="slide" data-title="Fitur Interaktif" data-time="2" data-speaker="valez">
+      <div class="slide-top">
+        <div class="kicker"><span class="num">06</span> Fitur Interaktif</div>
+        <div class="speaker-slot"></div>
+      </div>
+      <h2 class="title" style="margin-bottom:22px;">Dibangun dengan JavaScript Murni</h2>
+
+      <div class="feature-layout">
+        <div class="feature-list">
+          <div class="feature glass frag"><div class="ico">🔐</div><div><h3>Sistem akun</h3><p>Daftar, masuk, keluar, password di-hash, dan halaman Booking, Riwayat, serta form ulasan wajib login.</p></div></div>
+          <div class="feature glass frag"><div class="ico">📅</div><div><h3>Kalender anti bentrok</h3><p>Jam yang sudah dibooking terkunci merah dan baru terbuka lagi kalau pesanan dibatalkan.</p></div></div>
+          <div class="feature glass frag"><div class="ico">🧮</div><div><h3>Kalkulator harga dan promo</h3><p>Total berubah langsung mengikuti durasi, tambahan recording, dan kode promo.</p></div></div>
+          <div class="feature glass frag"><div class="ico">🎵</div><div><h3>Audio tanpa file MP3</h3><p>Web Audio API dipakai untuk preview karakter studio dan nada kalimba setiap tombol diklik.</p></div></div>
+          <div class="feature glass frag"><div class="ico">✨</div><div><h3>Interaksi visual</h3><p>F.A.Q dengan CD berputar, lightbox galeri, grafik rating, jam WIB real-time, dan mode gelap.</p></div></div>
+        </div>
+
+        <div class="playground glass">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>Coba langsung di sini</h3>
+            <span class="live-mini" id="liveMini"><i></i><span id="liveMiniText">BUKA • 00:00</span></span>
+          </div>
+
+          <div class="seg" id="svcSeg">
+            <button data-svc="per_sif">Per Sif</button>
+            <button data-svc="per_jam" class="on">Per Jam</button>
+            <button data-svc="recording">Recording</button>
+          </div>
+
+          <div class="calc-row">
+            <span id="qtyLabel">Durasi: <b id="qtyVal">2</b> jam</span>
+            <input type="range" id="qtyRange" min="1" max="6" value="2" aria-label="Atur durasi">
+          </div>
+
+          <div class="calc-row">
+            <span>Kode promo</span>
+            <select id="promoSel" aria-label="Pilih kode promo">
+              <option value="0">Tanpa promo</option>
+              <option value="10">MUSIO10 (10%)</option>
+              <option value="15">MAHASISWA (15%)</option>
+              <option value="20">NEWBAND (20%)</option>
+            </select>
+          </div>
+
+          <div class="receipt-mini">
+            <div><span id="rcLine">Sewa per Jam × 2</span><span id="rcSub">Rp 190.000</span></div>
+            <div><span>Diskon</span><span id="rcDisc">Rp 0</span></div>
+            <div class="total"><span>Total</span><span id="rcTotal">Rp 190.000</span></div>
+          </div>
+
+          <div>
+            <div style="font-size:15px; color:var(--muted); margin-bottom:8px;">Nada kalimba tombol (Web Audio API):</div>
+            <div class="kalimba" id="kalimba">
+              <button data-f="329.63">E4</button>
+              <button data-f="392.00">G4</button>
+              <button data-f="440.00">A4</button>
+              <button data-f="493.88">B4</button>
+              <button data-f="587.33">D5</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="notes">
+        <li>Bahas lima fitur di kiri, lalu peragakan panel kanan.</li>
+        <li>Geser durasi dan pilih promo untuk menunjukkan total berubah otomatis.</li>
+        <li>Klik tombol kalimba: suara dibuat langsung oleh browser, bukan file MP3.</li>
+        <li>Tarif di panel ini adalah tarif mulai, sama seperti di halaman Beranda.</li>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 7: DEMO ============ -->
+    <section class="slide" data-title="Demo Langsung" data-time="8" data-speaker="valez,shahla" data-demo>
+      <div class="slide-top">
+        <div class="kicker"><span class="num">07</span> Live Demo</div>
+        <div class="speaker-slot"></div>
+      </div>
+      <h2 class="title" style="font-size:54px; margin-bottom:18px;">Demo Langsung Website</h2>
+
+      <div class="demo-layout">
+        <div class="checklist glass">
+          <h3>Urutan demo (klik untuk centang)</h3>
+          <div class="check-item" data-go="index.html"><span class="box">✓</span><span><b>Beranda:</b> paranada, nada kalimba, audio preview, F.A.Q CD, kartu tim</span></div>
+          <div class="check-item" data-go="booking.html"><span class="box">✓</span><span>Buka <b>Booking</b> sebelum login, tunjukkan proteksi wajib login</span></div>
+          <div class="check-item" data-go="login.html"><span class="box">✓</span><span><b>Masuk</b> pakai akun demo atau daftar akun baru</span></div>
+          <div class="check-item" data-go="sewa.html"><span class="box">✓</span><span><b>Sewa:</b> filter studio, buka detail, klik foto lightbox</span></div>
+          <div class="check-item" data-go="booking.html"><span class="box">✓</span><span><b>Booking</b> per jam, promo MUSIO10, bayar, Order Receipt, kirim WhatsApp</span></div>
+          <div class="check-item" data-go="riwayat.html"><span class="box">✓</span><span><b>Riwayat:</b> buka ulang struk, batalkan pesanan, slot terbuka lagi</span></div>
+          <div class="check-item" data-go="testimoni.html"><span class="box">✓</span><span><b>Testimoni:</b> beri rating bintang, grafik ikut berubah</span></div>
+          <div class="demo-acc">
+            Akun demo: <code>musisi</code> &bull; password <code>musio123</code><br>
+            Promo: <code>MUSIO10</code> <code>MAHASISWA</code> <code>NEWBAND</code>
+          </div>
+        </div>
+
+        <div class="browser glass">
+          <div class="browser-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="url" id="demoUrl">mrafifahnafr.github.io/UAS-TI-KEL4/</div>
+            <a href="https://mrafifahnafr.github.io/UAS-TI-KEL4/" target="_blank" rel="noopener" id="demoOpen">Buka tab baru ↗</a>
+          </div>
+          <div class="page-tabs" id="pageTabs">
+            <button data-page="index.html" class="on">Beranda</button>
+            <button data-page="sewa.html">Sewa</button>
+            <button data-page="booking.html">Booking</button>
+            <button data-page="riwayat.html">Riwayat</button>
+            <button data-page="testimoni.html">Testimoni</button>
+            <button data-page="login.html">Masuk</button>
+            <button data-page="register.html">Daftar</button>
+          </div>
+          <div class="frame-wrap">
+            <div class="frame-placeholder" id="framePlaceholder">
+              <div style="font-size:46px;">🎬</div>
+              <div>Website akan dimuat di sini saat demo dimulai.</div>
+              <button type="button" id="loadDemoBtn">Muat Website</button>
+              <small style="font-size:14px; opacity:0.7;">Tips: setelah klik di dalam website, klik area luar frame atau tombol panah di bawah untuk lanjut slide.</small>
+            </div>
+            <iframe id="demoFrame" title="Demo website Musio Studio" loading="lazy" hidden></iframe>
+          </div>
+        </div>
+      </div>
+
+      <aside class="notes">
+        <li>Valezka: Beranda, audio preview, F.A.Q, katalog Sewa, detail studio.</li>
+        <li>Shahla: login, booking tiga layanan, promo, Order Receipt, riwayat, testimoni.</li>
+        <li>Kalau koneksi lambat, pakai tombol Buka tab baru.</li>
+        <li>Target durasi demo sekitar 7 sampai 8 menit.</li>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 8: STRUKTUR KODE ============ -->
+    <section class="slide" data-title="Struktur Kode" data-time="2" data-speaker="faiq">
+      <div class="slide-top">
+        <div class="kicker"><span class="num">08</span> Teknis</div>
+        <div class="speaker-slot"></div>
+      </div>
+      <h2 class="title" style="font-size:54px; margin-bottom:18px;">Bagaimana Kodenya Disusun?</h2>
+
+      <div class="code-layout">
+<div class="tree glass" id="tree"><b>UAS-TI-KEL4</b>
+├─ <span class="h" data-pane="html">index.html</span>
+├─ <span class="h" data-pane="html">sewa.html</span>
+├─ <span class="h" data-pane="html">studio-detail.html</span>
+├─ <span class="h" data-pane="html">booking.html</span>
+├─ <span class="h" data-pane="html">testimoni.html</span>
+├─ <span class="h" data-pane="html">login.html</span>
+├─ <span class="h" data-pane="html">register.html</span>
+├─ <span class="h" data-pane="html">riwayat.html</span>
+├─ <b>assets</b>
+│  ├─ css
+│  │  └─ <span class="c" data-pane="css">style.css</span>
+│  ├─ js
+│  │  ├─ <span class="j" data-pane="store">data.js</span>
+│  │  ├─ <span class="j" data-pane="js">main.js</span>
+│  │  ├─ <span class="j" data-pane="js">auth.js</span>
+│  │  ├─ <span class="j" data-pane="js">catalog.js</span>
+│  │  ├─ <span class="j" data-pane="js">booking.js</span>
+│  │  ├─ <span class="j" data-pane="js">testimoni.js</span>
+│  │  └─ <span class="j" data-pane="js">riwayat.js</span>
+│  └─ images  (logo, foto studio, foto tim)
+└─ README.md</div>
+
+        <div class="code-panel glass">
+          <div class="code-tabs" id="codeTabs">
+            <button data-pane="html" class="on">HTML</button>
+            <button data-pane="css">CSS</button>
+            <button data-pane="js">JavaScript</button>
+            <button data-pane="store">Penyimpanan</button>
+          </div>
+
+          <div class="code-pane on" data-pane="html">
+            <p><strong>8 halaman HTML</strong> saling terhubung lewat navbar yang sama di setiap halaman. Isi dinamis seperti kartu studio, kalender, dan kartu tim diisi oleh JavaScript ke elemen ber-ID.</p>
+<pre class="code"><span class="t">&lt;header</span> <span class="f">class</span>=<span class="s">"site-header"</span><span class="t">&gt;</span>
+  <span class="t">&lt;div</span> <span class="f">class</span>=<span class="s">"container nav-bar"</span><span class="t">&gt;</span>
+    <span class="t">&lt;a</span> <span class="f">href</span>=<span class="s">"index.html"</span> <span class="f">class</span>=<span class="s">"brand-link"</span><span class="t">&gt;</span>Musio Studio<span class="t">&lt;/a&gt;</span>
+    <span class="t">&lt;ul</span> <span class="f">class</span>=<span class="s">"canva-tabs"</span> <span class="f">id</span>=<span class="s">"mainNavTabs"</span><span class="t">&gt;</span>
+      <span class="t">&lt;li&gt;&lt;a</span> <span class="f">href</span>=<span class="s">"sewa.html"</span><span class="t">&gt;</span>Sewa<span class="t">&lt;/a&gt;&lt;/li&gt;</span> ...
+    <span class="t">&lt;/ul&gt;</span>
+    <span class="t">&lt;span</span> <span class="f">id</span>=<span class="s">"liveClockText"</span><span class="t">&gt;</span>Buka • 10:00<span class="t">&lt;/span&gt;</span>
+    <span class="t">&lt;div</span> <span class="f">id</span>=<span class="s">"authNavSlot"</span><span class="t">&gt;&lt;/div&gt;</span>  <span class="c">&lt;!-- diisi auth --&gt;</span>
+  <span class="t">&lt;/div&gt;</span>
+<span class="t">&lt;/header&gt;</span></pre>
+          </div>
+
+          <div class="code-pane" data-pane="css">
+            <p><strong>1 file CSS terpusat</strong> menyimpan palet warna di variabel, efek kaca (glassmorphism), animasi, tampilan responsif untuk HP, dan aturan cetak Order Receipt.</p>
+<pre class="code"><span class="f">:root</span> {
+  <span class="k">--purple-dark</span>: <span class="s">#541450</span>;
+  <span class="k">--gold-bright</span>: <span class="s">#c89116</span>;
+  <span class="k">--grad-cta</span>: <span class="f">linear-gradient</span>(92deg, <span class="s">#d624c8</span>, <span class="s">#e8911e</span>);
+}
+<span class="f">.nav-bar</span> {
+  <span class="k">border-radius</span>: 999px;          <span class="c">/* navbar kapsul */</span>
+  <span class="k">backdrop-filter</span>: <span class="f">blur</span>(22px);   <span class="c">/* efek kaca */</span>
+}
+<span class="t">@media</span> (max-width: 780px) {
+  <span class="f">.canva-tabs.open</span> { <span class="k">display</span>: grid; } <span class="c">/* menu HP */</span>
+}</pre>
+          </div>
+
+          <div class="code-pane" data-pane="js">
+            <p><strong>7 modul JavaScript</strong> dipisah sesuai tugasnya. Contoh dari <strong>booking.js</strong>: mengumpulkan jam yang sudah dibayar pada studio dan tanggal tertentu supaya slot itu terkunci merah.</p>
+<pre class="code"><span class="k">function</span> <span class="f">getBookedHours</span>(studioId, isoDate) {
+  <span class="k">const</span> bookings = <span class="f">getBookings</span>();
+  <span class="k">const</span> taken = <span class="k">new</span> <span class="f">Set</span>();
+  bookings.<span class="f">forEach</span>((b) =&gt; {
+    <span class="k">if</span> (b.status === <span class="s">"paid"</span> &amp;&amp; b.studioId === studioId
+        &amp;&amp; b.date === isoDate) {
+      (b.hours || []).<span class="f">forEach</span>((h) =&gt; taken.<span class="f">add</span>(<span class="f">Number</span>(h)));
+    }
+  });
+  <span class="k">return</span> taken;   <span class="c">// jam di sini tampil merah</span>
+}</pre>
+          </div>
+
+          <div class="code-pane" data-pane="store">
+            <p>Tanpa server, data disimpan di <strong>localStorage</strong> browser dalam bentuk JSON: akun, booking, dan ulasan. Sesi login memakai <strong>sessionStorage</strong> atau localStorage kalau Ingat saya dicentang.</p>
+<pre class="code"><span class="c">// data.js — password tidak disimpan polos</span>
+<span class="k">function</span> <span class="f">hashPassword</span>(str) {
+  <span class="k">let</span> hash = 2166136261;
+  <span class="k">const</span> input = <span class="s">"musio_salt_"</span> + <span class="f">String</span>(str || <span class="s">""</span>);
+  <span class="k">for</span> (<span class="k">let</span> i = 0; i &lt; input.length; i++) {
+    hash ^= input.<span class="f">charCodeAt</span>(i);
+    hash = Math.<span class="f">imul</span>(hash, 16777619);
+  }
+  <span class="k">return</span> <span class="s">"h_"</span> + (hash &gt;&gt;&gt; 0).<span class="f">toString</span>(16);
+}
+<span class="k">function</span> <span class="f">saveBookings</span>(bookings) {
+  localStorage.<span class="f">setItem</span>(<span class="s">"musio_bookings_v1"</span>, JSON.<span class="f">stringify</span>(bookings));
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <aside class="notes">
+        <li>Klik nama file di pohon folder untuk langsung pindah tab penjelasan.</li>
+        <li>HTML: kerangka 8 halaman, navbar seragam, elemen ber-ID diisi JavaScript.</li>
+        <li>CSS: variabel warna, efek kaca, responsif HP, aturan cetak struk.</li>
+        <li>JS: tunjukkan getBookedHours sebagai inti anti bentrok.</li>
+        <li>Penyimpanan: localStorage dan sessionStorage, password di-hash.</li>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 9: TANTANGAN ============ -->
+    <section class="slide" data-title="Tantangan dan Solusi" data-time="2" data-speaker="rafif">
+      <div class="slide-top">
+        <div class="kicker"><span class="num">09</span> Evaluasi</div>
+        <div class="speaker-slot"></div>
+      </div>
+      <h2 class="title" style="margin-bottom:6px;">Tantangan dan Cara Mengatasinya</h2>
+      <p class="lead" style="margin-bottom:18px;">Klik kartu untuk membalik dan melihat solusinya.</p>
+
+      <div class="challenge-grid">
+        <div class="flip frag">
+          <div class="flip-inner">
+            <div class="face front glass"><span class="tag">Tantangan 1</span><h3>Menyimpan akun, booking, dan ulasan tanpa server atau database</h3><p>Proyek ini murni front-end, jadi tidak ada backend untuk menyimpan data.</p><span class="hint">Klik untuk lihat solusi ↻</span></div>
+            <div class="face back glass"><span class="tag">Solusi</span><h3>Memakai Web Storage API</h3><p>Data disimpan di localStorage dan sessionStorage dalam format JSON. Riwayat dipisah per akun yang login, dan password di-hash agar tidak tersimpan polos.</p></div>
+          </div>
+        </div>
+        <div class="flip frag">
+          <div class="flip-inner">
+            <div class="face front glass"><span class="tag">Tantangan 2</span><h3>Jadwal bentrok antara Sewa per Jam, Sewa per Sif, dan Recording</h3><p>Ketiga layanan memakai jam yang sama sehingga rawan dipesan dobel.</p><span class="hint">Klik untuk lihat solusi ↻</span></div>
+            <div class="face back glass"><span class="tag">Solusi</span><h3>Pengecekan slot per studio dan tanggal</h3><p>Semua jam yang sudah dibayar dikumpulkan dulu. Kalau satu jam saja terisi, sif yang beririsan ikut terkunci. Saat dibatalkan, slot otomatis terbuka lagi.</p></div>
+          </div>
+        </div>
+        <div class="flip frag">
+          <div class="flip-inner">
+            <div class="face front glass"><span class="tag">Tantangan 3</span><h3>Tampilan berantakan di HP dan tombol berbunyi sendiri saat scroll</h3><p>Di layar kecil navbar sempit, dan nada tombol terpicu hanya karena jari menyentuh layar.</p><span class="hint">Klik untuk lihat solusi ↻</span></div>
+            <div class="face back glass"><span class="tag">Solusi</span><h3>Media query dan event click</h3><p>Menata ulang media query CSS, memindahkan Masuk dan Daftar ke menu hamburger, dan mengganti pemicu suara dari sentuhan awal menjadi event click.</p></div>
+          </div>
+        </div>
+        <div class="flip frag">
+          <div class="flip-inner">
+            <div class="face front glass"><span class="tag">Tantangan 4</span><h3>Kolaborasi enam orang dan perubahan yang tertahan cache</h3><p>Banyak perubahan desain sekaligus, dan browser kadang masih menampilkan versi lama.</p><span class="hint">Klik untuk lihat solusi ↻</span></div>
+            <div class="face back glass"><span class="tag">Solusi</span><h3>Branch Git dan penanda versi file</h3><p>Branch develop untuk pengerjaan dan main untuk rilis di GitHub Pages. Setiap file CSS dan JS diberi penanda versi seperti style.css?v=28 supaya langsung diperbarui.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="notes">
+        <li>Munculkan kartu satu per satu, lalu klik untuk membalik ke solusi.</li>
+        <li>Tantangan 2 paling teknis, hubungkan dengan getBookedHours di slide sebelumnya.</li>
+        <li>Tantangan 4: jelaskan alur develop ke main dan GitHub Pages.</li>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 10: PENUTUP ============ -->
+    <section class="slide closing" data-title="Penutup" data-time="1" data-speaker="rafif">
+      <div class="staff-lines"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="closing-grid">
+        <div>
+          <div class="kicker" style="margin-bottom:14px;"><span class="num">10</span> Penutup</div>
+          <h2 class="title">Terima<br>Kasih!</h2>
+          <div class="takeaways">
+            <div class="frag">Booking studio jadi mandiri: cek jadwal, hitung harga, dan dapat bukti pesanan dalam satu alur.</div>
+            <div class="frag">Dibangun dengan HTML, CSS, dan JavaScript murni, berjalan penuh di browser tanpa server.</div>
+            <div class="frag">Pengembangan berikutnya: panel admin, database online, dan pembayaran sungguhan.</div>
+          </div>
+          <div class="link-row">
+            <div><span>WEBSITE</span><a href="https://mrafifahnafr.github.io/UAS-TI-KEL4/" target="_blank" rel="noopener">mrafifahnafr.github.io/UAS-TI-KEL4</a></div>
+            <div><span>GITHUB</span><a href="https://github.com/mrafifahnafr/UAS-TI-KEL4" target="_blank" rel="noopener">github.com/mrafifahnafr/UAS-TI-KEL4</a></div>
+          </div>
+        </div>
+        <div class="qr-card glass">
+          <div class="qr"><img src="qr-musio.jpg" alt="QR Code website Musio Studio"></div>
+          <p>Scan untuk mencoba website langsung dari HP</p>
+          <span class="qa-badge">Sesi Tanya Jawab</span>
+        </div>
+      </div>
+
+      <aside class="notes">
+        <li>Rangkum tiga poin utama yang muncul bertahap.</li>
+        <li>Ajak dosen dan teman kelas scan QR untuk mencoba website.</li>
+        <li>Buka sesi tanya jawab dan ucapkan terima kasih.</li>
+      </aside>
+    </section>
+  </main>
+
+  <!-- KONTROL PRESENTER -->
+  <nav class="controls" id="controls" aria-label="Kontrol presentasi">
+    <button type="button" id="btnPrev" title="Sebelumnya (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+    <span class="counter" id="counter">1 dari 10</span>
+    <button type="button" id="btnNext" title="Berikutnya (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+    <span class="timer" id="timer" title="Klik untuk mulai atau jeda timer (T)">⏱ 00:00 dari 20:00</span>
+    <button type="button" id="btnNotes" title="Catatan pembicara (N)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg></button>
+    <button type="button" id="btnOverview" title="Daftar slide (O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg></button>
+    <button type="button" id="btnFull" title="Layar penuh (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg></button>
+  </nav>
+
+  <aside class="notes-panel" id="notesPanel">
+    <h4>Catatan Pembicara</h4>
+    <div class="meta" id="notesMeta"></div>
+    <ul id="notesList"></ul>
+  </aside>
+
+  <div class="overview" id="overview">
+    <h3>Daftar Slide</h3>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <div class="help" id="help">
+    <h4>Pintasan Keyboard</h4>
+    <div><span>Slide berikutnya</span><span><kbd>→</kbd> <kbd>Spasi</kbd></span></div>
+    <div><span>Slide sebelumnya</span><span><kbd>←</kbd></span></div>
+    <div><span>Slide pertama atau terakhir</span><span><kbd>Home</kbd> <kbd>End</kbd></span></div>
+    <div><span>Catatan pembicara</span><span><kbd>N</kbd></span></div>
+    <div><span>Daftar slide</span><span><kbd>O</kbd></span></div>
+    <div><span>Layar penuh</span><span><kbd>F</kbd></span></div>
+    <div><span>Mulai atau jeda timer</span><span><kbd>T</kbd></span></div>
+    <div><span>Tutup jendela</span><span><kbd>Esc</kbd></span></div>
+  </div>
+
+  <script>
+    (() => {
+      const SITE = "https://mrafifahnafr.github.io/UAS-TI-KEL4/";
+      const TARGET_MIN = 20;
+      const SPEAKERS = {
+        nabil: { name: "Nabil", photo: "crew-nabil.jpg" },
+        rayzan: { name: "Rayzan", photo: "crew-rayzan.jpg" },
+        valez: { name: "Valezka", photo: "crew-valez.jpg" },
+        shahla: { name: "Shahla", photo: "crew-shahla.jpg" },
+        faiq: { name: "Faiq", photo: "crew-faiq.jpg" },
+        rafif: { name: "Rafif", photo: "crew-rafif.jpg" }
+      };
+
+      const deck = document.getElementById("deck");
+      const slides = Array.from(deck.querySelectorAll(".slide"));
+      const progress = document.getElementById("progress");
+      const counter = document.getElementById("counter");
+      const notesPanel = document.getElementById("notesPanel");
+      const overview = document.getElementById("overview");
+      const help = document.getElementById("help");
+      const controls = document.getElementById("controls");
+      let current = 0;
+
+      /* ---------- Skala panggung 16:9 ---------- */
+      function fit() {
+        const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+        deck.style.transform = `translate(-50%, -50%) scale(${s})`;
+      }
+      window.addEventListener("resize", fit);
+      fit();
+
+      /* ---------- Chip pembicara di tiap slide ---------- */
+      slides.forEach((slide) => {
+        const slot = slide.querySelector(".speaker-slot");
+        if (!slot) return;
+        const keys = (slide.dataset.speaker || "").split(",").filter(Boolean);
+        const imgs = keys.map((k) => `<img src="../assets/images/${SPEAKERS[k].photo}" alt="${SPEAKERS[k].name}">`).join("");
+        const names = keys.map((k) => SPEAKERS[k].name).join(" dan ");
+        slot.innerHTML = `<span class="speaker-chip">${imgs}<span>Dibawakan <b>${names}</b></span></span>`;
+      });
+
+      /* ---------- Navigasi slide dan fragment ---------- */
+      const frags = (i) => Array.from(slides[i].querySelectorAll(".frag"));
+
+      function render(direction = 0) {
+        slides.forEach((s, i) => {
+          s.classList.toggle("active", i === current);
+          s.classList.toggle("past", i < current);
+        });
+        progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+        counter.textContent = `${current + 1} dari ${slides.length}`;
+        history.replaceState(null, "", `#${current + 1}`);
+        renderNotes();
+        onSlideEnter(slides[current]);
+      }
+
+      function goTo(i, revealAll = false) {
+        current = Math.max(0, Math.min(slides.length - 1, i));
+        frags(current).forEach((f) => f.classList.toggle("shown", revealAll));
+        render();
+        syncFlow();
+      }
+
+      function next() {
+        startTimer();
+        const hidden = frags(current).filter((f) => !f.classList.contains("shown"));
+        if (hidden.length) {
+          hidden[0].classList.add("shown");
+          syncFlow();
+          return;
+        }
+        if (current < slides.length - 1) goTo(current + 1);
+      }
+
+      function prev() {
+        const shown = frags(current).filter((f) => f.classList.contains("shown"));
+        if (shown.length) {
+          shown[shown.length - 1].classList.remove("shown");
+          syncFlow();
+          return;
+        }
+        if (current > 0) goTo(current - 1, true);
+      }
+
+      document.getElementById("btnNext").addEventListener("click", next);
+      document.getElementById("btnPrev").addEventListener("click", prev);
+
+      /* ---------- Catatan pembicara ---------- */
+      function renderNotes() {
+        const slide = slides[current];
+        const keys = (slide.dataset.speaker || "").split(",").filter(Boolean);
+        document.getElementById("notesMeta").textContent =
+          `Slide ${current + 1}: ${slide.dataset.title} • ${keys.map((k) => SPEAKERS[k].name).join(" dan ")}`;
+        const aside = slide.querySelector("aside.notes");
+        document.getElementById("notesList").innerHTML = aside ? aside.innerHTML : "";
+      }
+      document.querySelectorAll("aside.notes").forEach((a) => (a.hidden = true));
+
+      function toggleNotes() {
+        notesPanel.classList.toggle("open");
+        document.getElementById("btnNotes").classList.toggle("on", notesPanel.classList.contains("open"));
+      }
+      document.getElementById("btnNotes").addEventListener("click", toggleNotes);
+
+      /* ---------- Daftar slide (overview) ---------- */
+      function buildOverview() {
+        const grid = document.getElementById("overviewGrid");
+        grid.innerHTML = slides.map((s, i) => {
+          const names = (s.dataset.speaker || "").split(",").filter(Boolean).map((k) => SPEAKERS[k].name).join(" dan ");
+          return `<button class="ov-card${i === current ? " current" : ""}" data-i="${i}"><b>${String(i + 1).padStart(2, "0")}</b><span>${s.dataset.title}</span><small>${names}</small></button>`;
+        }).join("");
+        grid.querySelectorAll(".ov-card").forEach((c) => c.addEventListener("click", () => {
+          goTo(Number(c.dataset.i));
+          overview.classList.remove("open");
+        }));
+      }
+      function toggleOverview() {
+        if (!overview.classList.contains("open")) buildOverview();
+        overview.classList.toggle("open");
+      }
+      document.getElementById("btnOverview").addEventListener("click", toggleOverview);
+      overview.addEventListener("click", (e) => { if (e.target === overview) overview.classList.remove("open"); });
+
+      /* ---------- Layar penuh ---------- */
+      function toggleFull() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      }
+      document.getElementById("btnFull").addEventListener("click", toggleFull);
+
+      /* ---------- Timer presentasi ---------- */
+      const timerEl = document.getElementById("timer");
+      let elapsed = 0, running = false, tick = null;
+      function paintTimer() {
+        const m = String(Math.floor(elapsed / 60)).padStart(2, "0");
+        const s = String(elapsed % 60).padStart(2, "0");
+        timerEl.textContent = `${running ? "⏱" : "⏸"} ${m}:${s} dari ${TARGET_MIN}:00`;
+        timerEl.classList.toggle("over", elapsed > TARGET_MIN * 60);
+      }
+      function startTimer() {
+        if (running) return;
+        running = true;
+        tick = setInterval(() => { elapsed++; paintTimer(); }, 1000);
+        paintTimer();
+      }
+      function toggleTimer() {
+        if (running) { running = false; clearInterval(tick); paintTimer(); }
+        else startTimer();
+      }
+      timerEl.addEventListener("click", toggleTimer);
+
+      /* ---------- Keyboard ---------- */
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target.tagName || "").toLowerCase();
+        if (["input", "select", "textarea"].includes(tag)) return;
+        const k = e.key;
+        if (["ArrowRight", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); next(); }
+        else if (["ArrowLeft", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
+        else if (k === "Home") goTo(0);
+        else if (k === "End") goTo(slides.length - 1, true);
+        else if (k === "n" || k === "N") toggleNotes();
+        else if (k === "o" || k === "O") toggleOverview();
+        else if (k === "f" || k === "F") toggleFull();
+        else if (k === "t" || k === "T") toggleTimer();
+        else if (k === "?") help.classList.toggle("open");
+        else if (k === "Escape") { overview.classList.remove("open"); help.classList.remove("open"); notesPanel.classList.remove("open"); }
+        wake();
+      });
+
+      /* ---------- Swipe di HP atau tablet ---------- */
+      let tx = null, ty = null;
+      deck.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+      deck.addEventListener("touchend", (e) => {
+        if (tx === null) return;
+        const dx = e.changedTouches[0].clientX - tx;
+        const dy = e.changedTouches[0].clientY - ty;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) (dx < 0 ? next : prev)();
+        tx = null;
+      });
+
+      /* ---------- Kontrol otomatis sembunyi saat diam ---------- */
+      let idleT = null;
+      function wake() {
+        controls.classList.remove("idle");
+        clearTimeout(idleT);
+        idleT = setTimeout(() => controls.classList.add("idle"), 3200);
+      }
+      document.addEventListener("mousemove", wake);
+      document.addEventListener("touchstart", wake, { passive: true });
+      wake();
+
+      /* ---------- Slide 2: sorot anggota ---------- */
+      document.querySelectorAll(".member").forEach((m) => m.addEventListener("click", () => {
+        document.querySelectorAll(".member").forEach((x) => x.classList.toggle("focus", x === m && !m.classList.contains("focus")));
+      }));
+
+      /* ---------- Slide 5: alur interaktif ---------- */
+      const flowSteps = Array.from(document.querySelectorAll(".flow-step"));
+      function showFlow(step) {
+        flowSteps.forEach((s) => s.classList.toggle("current", s === step));
+        if (!step) return;
+        document.getElementById("flowImg").src = `../assets/images/${step.dataset.img}`;
+        document.getElementById("flowPage").textContent = step.dataset.page;
+        document.getElementById("flowHead").textContent = step.dataset.head;
+        document.getElementById("flowText").textContent = step.dataset.text;
+      }
+      function syncFlow() {
+        if (!slides[current].hasAttribute("data-flow")) return;
+        const shown = flowSteps.filter((s) => s.classList.contains("shown"));
+        showFlow(shown[shown.length - 1] || null);
+      }
+      flowSteps.forEach((s, idx) => s.addEventListener("click", () => {
+        flowSteps.forEach((x, j) => x.classList.toggle("shown", j <= idx));
+        showFlow(s);
+      }));
+
+      /* ---------- Slide 6: kalkulator mini ---------- */
+      const SVC = {
+        per_sif: { label: "Sewa per Sif", price: 250000, unit: "sif", max: 4 },
+        per_jam: { label: "Sewa per Jam", price: 95000, unit: "jam", max: 13 },
+        recording: { label: "Recording per Sif", price: 950000, unit: "sif", max: 2 }
+      };
+      let svc = "per_jam";
+      const rupiah = (n) => "Rp " + Math.round(n).toLocaleString("id-ID");
+      const qtyRange = document.getElementById("qtyRange");
+      function calc() {
+        const cfg = SVC[svc];
+        qtyRange.max = cfg.max;
+        if (Number(qtyRange.value) > cfg.max) qtyRange.value = cfg.max;
+        const qty = Number(qtyRange.value);
+        const sub = cfg.price * qty;
+        const disc = sub * Number(document.getElementById("promoSel").value) / 100;
+        document.getElementById("qtyVal").textContent = qty;
+        document.getElementById("qtyLabel").innerHTML = `Durasi: <b id="qtyVal">${qty}</b> ${cfg.unit}`;
+        document.getElementById("rcLine").textContent = `${cfg.label} × ${qty}`;
+        document.getElementById("rcSub").textContent = rupiah(sub);
+        document.getElementById("rcDisc").textContent = disc ? "− " + rupiah(disc) : "Rp 0";
+        document.getElementById("rcTotal").textContent = rupiah(sub - disc);
+      }
+      document.querySelectorAll("#svcSeg button").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll("#svcSeg button").forEach((x) => x.classList.toggle("on", x === b));
+        svc = b.dataset.svc;
+        qtyRange.value = 1;
+        calc();
+        playNote(440);
+      }));
+      qtyRange.addEventListener("input", calc);
+      document.getElementById("promoSel").addEventListener("change", () => { calc(); playNote(587.33); });
+      calc();
+
+      /* ---------- Nada kalimba (Web Audio API) ---------- */
+      let actx = null;
+      function playNote(freq) {
+        try {
+          actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+          if (actx.state === "suspended") actx.resume();
+          const now = actx.currentTime;
+          const osc = actx.createOscillator();
+          const gain = actx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.2, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+          osc.connect(gain).connect(actx.destination);
+          osc.start(now);
+          osc.stop(now + 0.65);
+        } catch (err) { /* browser tidak mendukung audio */ }
+      }
+      document.querySelectorAll("#kalimba button").forEach((b) => b.addEventListener("click", () => {
+        playNote(Number(b.dataset.f));
+        b.classList.add("hit");
+        setTimeout(() => b.classList.remove("hit"), 140);
+      }));
+
+      /* ---------- Jam WIB real-time ---------- */
+      function clock() {
+        const d = new Date();
+        const hh = String(d.getHours()).padStart(2, "0");
+        const mm = String(d.getMinutes()).padStart(2, "0");
+        const open = d.getHours() >= 10 && d.getHours() < 23;
+        document.getElementById("liveMiniText").textContent = `${open ? "BUKA" : "TUTUP"} • ${hh}:${mm} WIB`;
+        document.getElementById("liveMini").classList.toggle("closed", !open);
+      }
+      clock();
+      setInterval(clock, 15000);
+
+      /* ---------- Slide 7: demo website ---------- */
+      const frame = document.getElementById("demoFrame");
+      const placeholder = document.getElementById("framePlaceholder");
+      const demoUrl = document.getElementById("demoUrl");
+      const demoOpen = document.getElementById("demoOpen");
+      function loadPage(page) {
+        const url = SITE + (page === "index.html" ? "" : page);
+        frame.hidden = false;
+        placeholder.style.display = "none";
+        frame.src = url;
+        demoUrl.textContent = url.replace("https://", "");
+        demoOpen.href = url;
+        document.querySelectorAll("#pageTabs button").forEach((b) => b.classList.toggle("on", b.dataset.page === page));
+      }
+      document.getElementById("loadDemoBtn").addEventListener("click", () => loadPage("index.html"));
+      document.querySelectorAll("#pageTabs button").forEach((b) => b.addEventListener("click", () => loadPage(b.dataset.page)));
+      document.querySelectorAll(".check-item").forEach((item) => item.addEventListener("click", () => {
+        const willCheck = !item.classList.contains("done");
+        item.classList.toggle("done");
+        if (willCheck && item.dataset.go) loadPage(item.dataset.go);
+      }));
+
+      /* ---------- Slide 8: tab kode ---------- */
+      function showPane(name) {
+        document.querySelectorAll("#codeTabs button").forEach((b) => b.classList.toggle("on", b.dataset.pane === name));
+        document.querySelectorAll(".code-pane").forEach((p) => p.classList.toggle("on", p.dataset.pane === name));
+        document.querySelectorAll("#tree [data-pane]").forEach((t) => t.classList.toggle("hl", t.dataset.pane === name));
+      }
+      document.querySelectorAll("#codeTabs button").forEach((b) => b.addEventListener("click", () => showPane(b.dataset.pane)));
+      document.querySelectorAll("#tree [data-pane]").forEach((t) => {
+        t.style.cursor = "pointer";
+        t.addEventListener("click", () => showPane(t.dataset.pane));
+      });
+      showPane("html");
+
+      /* ---------- Slide 9: kartu balik ---------- */
+      document.querySelectorAll(".flip").forEach((card) => card.addEventListener("click", () => {
+        if (!card.classList.contains("shown")) card.classList.add("shown");
+        card.classList.toggle("flipped");
+      }));
+
+      /* ---------- Saat masuk slide ---------- */
+      function onSlideEnter(slide) {
+        // Website demo baru dimuat saat slide demo dibuka agar presentasi tetap ringan
+        if (slide.hasAttribute("data-demo") && frame.hidden && navigator.onLine) loadPage("index.html");
+      }
+
+      /* ---------- Mulai dari nomor slide di URL (#1 sampai #10) ---------- */
+      const start = parseInt(location.hash.replace("#", ""), 10);
+      goTo(Number.isFinite(start) ? start - 1 : 0, Number.isFinite(start) && start > 1);
+      paintTimer();
+    })();
+  </script>
+</body>
+</html>
