@@ -4,7 +4,8 @@
 > **Program Studi:** Produksi Media, Sekolah Vokasi Universitas Indonesia  
 > **Dosen Pengampu:** Anna Setiyani, S.T., M.M.S.I.  
 > **Semester:** Gasal T.A. 2026/2027  
-> **Link Demo Website:** https://mrafifahnafr.github.io/UAS-TI-KEL4/
+> **Link Demo Website:** https://mrafifahnafr.github.io/UAS-TI-KEL4/  
+> **Link Presentasi Interaktif:** https://mrafifahnafr.github.io/UAS-TI-KEL4/presentasi/
 
 ---
 
@@ -126,6 +127,9 @@ UAS-TI-KEL4/
 │       ├── crew-rayzan.jpg
 │       ├── crew-rafif.jpg
 │       └── crew-nabil.jpg
+├── presentasi/
+│   ├── index.html           # Slide Presentasi Interaktif UAS (10 Slide)
+│   └── qr-musio.jpg         # QR Code akses cepat website
 └── README.md
 ```
 
@@ -135,9 +139,10 @@ UAS-TI-KEL4/
 
 Website ini bisa langsung diakses secara online lewat link demo, atau dijalankan secara lokal tanpa instalasi tambahan:
 
-### A. Akses Online (Link Demo)
+### A. Akses Online (Link Demo & Presentasi)
 Buka langsung di browser (HP maupun laptop):  
-**https://mrafifahnafr.github.io/UAS-TI-KEL4/**
+- **Website Musio Studio:** https://mrafifahnafr.github.io/UAS-TI-KEL4/  
+- **Presentasi Interaktif UAS:** https://mrafifahnafr.github.io/UAS-TI-KEL4/presentasi/
 
 ### B. Jalankan Secara Lokal
 1. Clone repositori ini atau download ZIP dari GitHub:
